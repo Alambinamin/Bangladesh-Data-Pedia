@@ -1,0 +1,65 @@
+[
+  {
+    "name": "The Sundarbans",
+    "emoji": "\ud83c\udf3f",
+    "x": 200.77,
+    "y": 565.89,
+    "lat": 22.02,
+    "lon": 89.48,
+    "note": "World's largest mangrove forest & UNESCO World Heritage site"
+  },
+  {
+    "name": "Cox's Bazar Coast",
+    "emoji": "\ud83c\udfd6\ufe0f",
+    "x": 458.52,
+    "y": 630.54,
+    "lat": 21.43,
+    "lon": 91.97,
+    "note": "World's longest natural unbroken sea beach (120 km)"
+  },
+  {
+    "name": "Sixty Dome Mosque",
+    "emoji": "\ud83d\udd4c",
+    "x": 228.09,
+    "y": 493.53,
+    "lat": 22.6744,
+    "lon": 89.7417,
+    "note": "15th-century Sultanate architecture, Bagerhat (UNESCO)"
+  },
+  {
+    "name": "Somapura Mahavihara",
+    "emoji": "\ud83c\udfdb\ufe0f",
+    "x": 152.04,
+    "y": 231.8,
+    "lat": 25.0311,
+    "lon": 88.9767,
+    "note": "8th-century Pala Buddhist monastery, Paharpur, Naogaon (UNESCO)"
+  },
+  {
+    "name": "Lalbagh Fort",
+    "emoji": "\ud83c\udff0",
+    "x": 294.45,
+    "y": 377.91,
+    "lat": 23.7189,
+    "lon": 90.3881,
+    "note": "17th-century Mughal fort complex in Old Dhaka"
+  },
+  {
+    "name": "Tanguar Haor",
+    "emoji": "\ud83e\udda2",
+    "x": 363.33,
+    "y": 219.32,
+    "lat": 25.148,
+    "lon": 91.072,
+    "note": "Ramsar wetland ecosystem in Sunamganj"
+  },
+  {
+    "name": "Kaptai Lake",
+    "emoji": "\u26f5",
+    "x": 480.61,
+    "y": 495.13,
+    "lat": 22.65,
+    "lon": 92.2,
+    "note": "Largest man-made freshwater reservoir in Bangladesh"
+  }
+]

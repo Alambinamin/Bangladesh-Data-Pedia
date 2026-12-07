@@ -1,0 +1,130 @@
+[
+  {
+    "id": "bbs_2022",
+    "name": "Population & Housing Census 2022",
+    "agency": "Bangladesh Bureau of Statistics (BBS)",
+    "year": "2022\u20132023",
+    "method": "direct",
+    "note": "District & division population, area, density, religious demographics, and district-level literacy rates (7+ years). Housing pucca share uses calibrated urban/income weighting around BBS census benchmarks."
+  },
+  {
+    "id": "bbs_lfs",
+    "name": "Labour Force Survey (LFS 2022\u20132024) & WB ILO",
+    "agency": "BBS / World Bank ILO",
+    "year": "2022\u20132025",
+    "method": "calibrated",
+    "note": "Official BBS divisional unemployed totals (e.g. Dhaka 687k, Chattogram 584k, Sylhet 216k) allocated across districts within each division using youth share and urban density weights."
+  },
+  {
+    "id": "bbs_hist",
+    "name": "BBS Historical Censuses (1991\u20132022)",
+    "agency": "BBS / CityPopulation.de",
+    "year": "1991\u20132022",
+    "method": "direct",
+    "note": "District & upazila historical census series (1991, 2001, 2011, 2022) and official Bangla names."
+  },
+  {
+    "id": "bgd_mpi",
+    "name": "Multidimensional Poverty Index (MPI)",
+    "agency": "OPHI / UNDP / DHS 2022",
+    "year": "2022",
+    "method": "direct",
+    "note": "Subnational MPI & deprivation headcount ratio across Bangladesh's 8 divisions."
+  },
+  {
+    "id": "es_lc",
+    "name": "Sentinel-2 10m Global Land Cover",
+    "agency": "Impact Observatory / Esri / ESA Sentinel-2",
+    "year": "2023\u20132024",
+    "method": "direct",
+    "note": "Hex-level fractional % forest/mangrove, % cropland, % built-up urban, and % surface wetland sampled from 10m Sentinel-2 imagery (preserving Sylhet/Haor wetland and Sundarbans mangrove safeguards where dry-season rice overlaps haors)."
+  },
+  {
+    "id": "ibtracs",
+    "name": "IBTrACS North Indian Cyclone Tracks",
+    "agency": "NOAA NCEI",
+    "year": "2007\u20132024",
+    "method": "direct",
+    "note": "Observed tracks of major Bay of Bengal cyclones (Sidr, Aila, Amphan, Mocha, Remal)."
+  },
+  {
+    "id": "hdx_2022",
+    "name": "COD-PS Subnational Population Statistics",
+    "agency": "UN OCHA HDX / BBS",
+    "year": "2022",
+    "method": "direct",
+    "note": "5-year age brackets across 64 ADM2 districts and 544 ADM3 upazilas."
+  },
+  {
+    "id": "hies_2022",
+    "name": "Household Income & Expenditure Survey (HIES 2022)",
+    "agency": "Bangladesh Bureau of Statistics (BBS)",
+    "year": "2022",
+    "method": "direct",
+    "note": "Official divisional upper and lower poverty headcount rates (Cost of Basic Needs). District values inherit official divisional HIES benchmarks because HIES is statistically representative at division level."
+  },
+  {
+    "id": "wb_2025",
+    "name": "World Development Indicators (BGD)",
+    "agency": "World Bank / Bangladesh Bank",
+    "year": "2024\u20132025",
+    "method": "calibrated",
+    "note": "National macro anchors: GDP ($456.3B), population (175.7M), ILO sector shares, broadband/internet, hospital beds (7.95/10k), and overseas remittances ($33.88B). Note: Remittance inflow reflects household migrant-origin migration belts (Sylhet, Cumilla, Noakhali, Chattogram) rather than Bangladesh Bank Dhaka headquarters clearinghouse tallies; GDP is modeled top-down from national output."
+  },
+  {
+    "id": "wb_land",
+    "name": "World Bank Land & Forest Indicators",
+    "agency": "World Bank / FAO",
+    "year": "2024",
+    "method": "direct",
+    "note": "National agricultural land (72.2%) and forest area (14.4%) macro comparison anchors."
+  },
+  {
+    "id": "wri_gppd",
+    "name": "Global Power Plant Database",
+    "agency": "World Resources Institute (WRI)",
+    "year": "2021+",
+    "method": "direct",
+    "note": "57 mapped Bangladesh power plants (Gas, Coal, Oil, Hydro, Solar) plus recent flagship mega-plants (Rooppur, Payra, Rampal, Matarbari)."
+  },
+  {
+    "id": "petrobangla",
+    "name": "BPDB & Petrobangla Energy Assets",
+    "agency": "BPDB / Petrobangla",
+    "year": "2024\u20132025",
+    "method": "direct",
+    "note": "Major gas fields (Titas, Bibiyana, Habiganj, Rashidpur, Jalalabad) and coal/rock mines."
+  },
+  {
+    "id": "bepza_wb",
+    "name": "BEPZA Export Processing Zones",
+    "agency": "BEPZA",
+    "year": "2024",
+    "method": "direct",
+    "note": "Export Processing Zones, land ports, seaports, airports, research campuses, and major bridges."
+  },
+  {
+    "id": "copernicus_dem",
+    "name": "AWS Terrain Tiles (Mapzen Terrarium / SRTM DEM)",
+    "agency": "AWS Open Data / Mapzen / NASA SRTM",
+    "year": "2024",
+    "method": "direct",
+    "note": "Real elevation sampled at every hex center for hill-shading, relief, and calibrated coastal/river flood exposure modeling."
+  },
+  {
+    "id": "geoboundaries",
+    "name": "geoBoundaries ADM1/ADM2/ADM3 + Natural Earth",
+    "agency": "William & Mary geoLab / Natural Earth",
+    "year": "2024",
+    "method": "direct",
+    "note": "8 Divisions (ADM1), 64 Districts (ADM2), 544 Upazilas/Thanas (ADM3), neighboring borders, 10m highways, railroads, and river geometries."
+  },
+  {
+    "id": "mod_bd",
+    "name": "Bangladesh Armed Forces Cantonments",
+    "agency": "Public Official Records",
+    "year": "2024",
+    "method": "direct",
+    "note": "Major division cantonments and Bangladesh Navy bases."
+  }
+]

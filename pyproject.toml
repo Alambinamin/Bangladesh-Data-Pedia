@@ -1,0 +1,27 @@
+[project]
+name = "bdpedia"
+version = "0.4.0"
+description = "Bangladesh Data-Pedia (BD-Pedia) — Interactive real-data 4X strategy atlas"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pillow>=10.0",
+    "pyproj>=3.6",
+    "requests>=2.31",
+    "shapely>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+bdpedia = "bdciv:main"
+
+[build-system]
+requires = ["uv_build>=0.8.0,<1.0.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "bdciv"

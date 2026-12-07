@@ -1,0 +1,38 @@
+name: BD-Pedia CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+
+jobs:
+  data-integrity:
+    name: Python Data Integrity & pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --extra dev
+      - run: uv run bdpedia check
+      - run: uv run pytest -v
+
+  frontend-build-and-e2e:
+    name: TypeScript, Vite Build & Playwright Smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Install Playwright Chromium for E2E smoke
+        run: npx --yes playwright@1.51.1 install --with-deps chromium
+      - name: Run Playwright E2E smoke test against built dist/
+        run: node tests/e2e_smoke.mjs

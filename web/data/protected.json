@@ -1,0 +1,51 @@
+[
+  {
+    "name": "Sundarbans Reserve",
+    "kind": "protected",
+    "x": 200.77,
+    "y": 565.89,
+    "r": 36.0
+  },
+  {
+    "name": "Kaptai & CHT Reserve",
+    "kind": "protected",
+    "x": 480.61,
+    "y": 495.13,
+    "r": 22.0
+  },
+  {
+    "name": "Tanguar Haor Ramsar",
+    "kind": "protected",
+    "x": 363.13,
+    "y": 219.1,
+    "r": 16.0
+  },
+  {
+    "name": "Lawachara Rainforest",
+    "kind": "protected",
+    "x": 435.59,
+    "y": 309.44,
+    "r": 12.0
+  },
+  {
+    "name": "Madhupur National Park",
+    "kind": "protected",
+    "x": 262.25,
+    "y": 271.35,
+    "r": 13.0
+  },
+  {
+    "name": "Rajendrapur\u2013Gazipur Ordnance",
+    "kind": "restricted",
+    "x": 297.68,
+    "y": 337.88,
+    "r": 9.5
+  },
+  {
+    "name": "Ramu\u2013Teknaf Coastal Range",
+    "kind": "restricted",
+    "x": 471.98,
+    "y": 629.28,
+    "r": 11.0
+  }
+]

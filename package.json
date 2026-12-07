@@ -1,0 +1,18 @@
+{
+  "name": "bd-pedia",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "description": "BD-Pedia (Bangladesh Data-Pedia) — Interactive real-data 4X strategy atlas of Bangladesh",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 8765"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2"
+  }
+}

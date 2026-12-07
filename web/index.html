@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BD-Pedia — Bangladesh Data &amp; Strategy Atlas</title>
+  <meta name="description" content="BD-Pedia: Bangladesh Data-Pedia interactive strategy map with real data across 64 districts, 544 upazilas, 19 map lenses, power grid, and economy.">
+  <meta name="theme-color" content="#131e2a">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand" title="BD-Pedia — Bangladesh Data-Pedia">
+      <span class="brand-emblem" aria-hidden="true">●</span>
+      <div class="brand-meta">
+        <span class="brand-text">BD-Pedia</span>
+        <span class="brand-credit">Developed By Nurul Alam Reaz</span>
+      </div>
+    </div>
+    <div id="yields" class="yields" aria-label="National yields"></div>
+    <div class="spacer"></div>
+    <div class="search" role="search">
+      <span class="search-ic" aria-hidden="true">⌕</span>
+      <input id="search-input" type="search" placeholder="Search districts &amp; assets" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-label="Search districts and divisions (/ or Ctrl+K)">
+      <kbd class="search-kbd" aria-hidden="true">/</kbd>
+    </div>
+    <div id="turn" class="turn"></div>
+    <div class="tb-buttons">
+      <button id="btn-advisors" class="btn" aria-haspopup="dialog" aria-expanded="false" title="Open Council of Advisors (A)">Advisors</button>
+      <button id="btn-lang" class="btn" title="Switch language (EN / বাংলা)">বাং</button>
+      <button id="btn-layers" class="btn tb-secondary" aria-haspopup="dialog" aria-expanded="false" title="Toggle map layers (I)">Layers</button>
+      <button id="btn-share" class="btn tb-secondary" aria-haspopup="dialog" aria-expanded="false" title="Share link or save PNG">Share</button>
+      <button id="btn-help" class="btn btn-icon tb-secondary" aria-label="Keyboard and mouse help" title="Help (?)">?</button>
+      <button id="btn-pedia" class="btn tb-secondary" aria-label="Open Data Source" title="Data sources &amp; methodology">Data Source</button>
+      <button id="btn-menu" class="btn btn-icon btn-menu" aria-haspopup="dialog" aria-expanded="false" aria-label="More options" title="Menu">☰</button>
+    </div>
+  </header>
+
+  <canvas id="map" role="img" aria-label="Hex map of Bangladesh"></canvas>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <aside id="advisor-panel" class="panel advisor-panel" hidden role="region" aria-label="Council of Advisors"></aside>
+  <aside id="city-panel" class="panel" hidden role="region" aria-label="District &amp; Division Details"></aside>
+
+  <div id="ruler-panel" class="panel ruler-panel" hidden role="region" aria-label="Elevation Profile"></div>
+
+  <div id="lens-area">
+    <div id="lens-picker" class="panel lens-picker" hidden role="dialog" aria-label="Choose a lens"></div>
+    <div id="legend" class="panel legend" hidden role="group" aria-label="Lens legend"></div>
+    <div id="lens-dock" class="panel lens-dock" role="toolbar" aria-label="Map lenses">
+      <button id="btn-res" class="lens-btn res-toggle" aria-pressed="true" title="Show or hide energy &amp; mineral resources (R)">⚡ Resources</button>
+      <div id="lens-quick" class="lens-quick"></div>
+      <button id="btn-ruler" class="lens-btn" aria-pressed="false" title="Distance &amp; Elevation Profile (D)">📏 Profile</button>
+      <button id="btn-lenses" class="lens-btn lens-more" aria-haspopup="dialog" aria-expanded="false" aria-controls="lens-picker">All Lenses ▾</button>
+    </div>
+  </div>
+
+  <div id="minimap-wrap" class="panel"><canvas id="minimap" aria-label="Minimap: click to jump" role="img"></canvas></div>
+  <button id="btn-minimap" class="panel minimap-toggle" aria-pressed="true" aria-controls="minimap-wrap" title="Toggle minimap (M)">Map</button>
+
+  <div id="search-results" class="panel search-results" role="listbox" aria-label="Search results" hidden></div>
+  <div id="layers-pop" class="panel layers-pop" hidden role="dialog" aria-label="Map layers"></div>
+  <div id="share-pop" class="panel share-pop" role="dialog" aria-label="Share" hidden></div>
+  <div id="yields-pop" class="panel yields-pop" hidden role="dialog" aria-label="All National Indicators"></div>
+  <div id="mobile-menu-pop" class="panel mobile-menu-pop" hidden role="dialog" aria-label="Menu"></div>
+  <div id="yield-report" class="panel yield-report" role="dialog" aria-label="National report" tabindex="-1" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <div id="pedia" class="modal" hidden>
+    <div class="modal-card panel" role="dialog" aria-modal="true" aria-label="Data Source">
+      <button class="close icon-btn" data-close aria-label="Close Data Source">✕</button>
+      <nav id="pedia-nav" aria-label="Data Source pages"></nav>
+      <article id="pedia-body"></article>
+    </div>
+  </div>
+
+  <div id="help" class="modal" hidden>
+    <div class="help-card panel" role="dialog" aria-modal="true" aria-labelledby="help-title"></div>
+  </div>
+
+  <div id="loading">
+    <div class="loading-box panel">
+      <div class="loading-emblem">●</div>
+      <div class="loading-title">Bangladesh Data-Pedia</div>
+      <div class="loading-sub">BD-Pedia · Surveying the Bengal Delta…</div>
+      <div class="loading-credit">Developed By Nurul Alam Reaz</div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

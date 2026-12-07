@@ -1,0 +1,412 @@
+[
+  {
+    "kind": "seaport",
+    "emoji": "\u2693",
+    "name": "Chattogram Port",
+    "x": 439.91,
+    "y": 534.38,
+    "lat": 22.3,
+    "lon": 91.8,
+    "note": "Primary seaport handling >90% of maritime trade"
+  },
+  {
+    "kind": "seaport",
+    "emoji": "\u2693",
+    "name": "Mongla Port",
+    "x": 211.71,
+    "y": 514.63,
+    "lat": 22.4833,
+    "lon": 89.5833,
+    "note": "Second-largest seaport serving SW Bangladesh"
+  },
+  {
+    "kind": "seaport",
+    "emoji": "\u2693",
+    "name": "Payra Port",
+    "x": 276.81,
+    "y": 570.22,
+    "lat": 21.9833,
+    "lon": 90.2167,
+    "note": "Southern maritime port in Patuakhali"
+  },
+  {
+    "kind": "seaport",
+    "emoji": "\u2693",
+    "name": "Matarbari Deep-Sea Port",
+    "x": 446.7,
+    "y": 601.73,
+    "lat": 21.6914,
+    "lon": 91.8589,
+    "note": "Deep-water container & energy terminal"
+  },
+  {
+    "kind": "airport",
+    "emoji": "\u2708\ufe0f",
+    "name": "Dhaka (DAC)",
+    "x": 295.44,
+    "y": 364.12,
+    "lat": 23.8433,
+    "lon": 90.3978,
+    "note": "Hazrat Shahjalal International Airport"
+  },
+  {
+    "kind": "airport",
+    "emoji": "\u2708\ufe0f",
+    "name": "Chattogram (CGP)",
+    "x": 441.34,
+    "y": 539.95,
+    "lat": 22.2496,
+    "lon": 91.8133,
+    "note": "Shah Amanat International Airport"
+  },
+  {
+    "kind": "airport",
+    "emoji": "\u2708\ufe0f",
+    "name": "Sylhet (ZYL)",
+    "x": 443.66,
+    "y": 239.16,
+    "lat": 24.9633,
+    "lon": 91.8669,
+    "note": "Osmani International Airport"
+  },
+  {
+    "kind": "airport",
+    "emoji": "\u2708\ufe0f",
+    "name": "Cox's Bazar (CXB)",
+    "x": 457.86,
+    "y": 628.09,
+    "lat": 21.4522,
+    "lon": 91.9639,
+    "note": "Cox's Bazar Airport"
+  },
+  {
+    "kind": "airport",
+    "emoji": "\u2708\ufe0f",
+    "name": "Jashore (JSR)",
+    "x": 168.9,
+    "y": 436.71,
+    "lat": 23.1838,
+    "lon": 89.1608,
+    "note": "Jashore Domestic Airport"
+  },
+  {
+    "kind": "airport",
+    "emoji": "\u2708\ufe0f",
+    "name": "Rajshahi (RJH)",
+    "x": 114.91,
+    "y": 297.22,
+    "lat": 24.4372,
+    "lon": 88.6165,
+    "note": "Shah Makhdum Airport"
+  },
+  {
+    "kind": "airport",
+    "emoji": "\u2708\ufe0f",
+    "name": "Saidpur (SPD)",
+    "x": 146.02,
+    "y": 151.04,
+    "lat": 25.7592,
+    "lon": 88.9089,
+    "note": "Saidpur Airport (Rangpur region)"
+  },
+  {
+    "kind": "airport",
+    "emoji": "\u2708\ufe0f",
+    "name": "Barishal (BZL)",
+    "x": 285.56,
+    "y": 479.63,
+    "lat": 22.801,
+    "lon": 90.3012,
+    "note": "Barishal Airport"
+  },
+  {
+    "kind": "epz",
+    "emoji": "\ud83c\udfd7\ufe0f",
+    "name": "Chattogram EPZ",
+    "x": 437.35,
+    "y": 535.52,
+    "lat": 22.29,
+    "lon": 91.775,
+    "note": "BEPZA flagship export zone (est. 1983)"
+  },
+  {
+    "kind": "epz",
+    "emoji": "\ud83c\udfd7\ufe0f",
+    "name": "Dhaka EPZ (Savar)",
+    "x": 282.74,
+    "y": 352.4,
+    "lat": 23.949,
+    "lon": 90.273,
+    "note": "Ganakbari, Savar \u00b7 Major RMG/electronics hub"
+  },
+  {
+    "kind": "epz",
+    "emoji": "\ud83c\udfd7\ufe0f",
+    "name": "Adamjee EPZ",
+    "x": 307.59,
+    "y": 383.21,
+    "lat": 23.671,
+    "lon": 90.517,
+    "note": "Siddhirganj, Narayanganj"
+  },
+  {
+    "kind": "epz",
+    "emoji": "\ud83c\udfd7\ufe0f",
+    "name": "Karnaphuli EPZ",
+    "x": 439.14,
+    "y": 539.27,
+    "lat": 22.256,
+    "lon": 91.792,
+    "note": "North Patenga, Chattogram"
+  },
+  {
+    "kind": "epz",
+    "emoji": "\ud83c\udfd7\ufe0f",
+    "name": "Mongla EPZ",
+    "x": 213.23,
+    "y": 513.34,
+    "lat": 22.495,
+    "lon": 89.598,
+    "note": "Adjacent to Mongla Port, Bagerhat"
+  },
+  {
+    "kind": "epz",
+    "emoji": "\ud83c\udfd7\ufe0f",
+    "name": "Ishwardi EPZ",
+    "x": 157.99,
+    "y": 334.84,
+    "lat": 24.102,
+    "lon": 89.045,
+    "note": "Paksey, Pabna"
+  },
+  {
+    "kind": "epz",
+    "emoji": "\ud83c\udfd7\ufe0f",
+    "name": "Uttara EPZ",
+    "x": 141.94,
+    "y": 139.61,
+    "lat": 25.862,
+    "lon": 88.867,
+    "note": "Nilphamari \u00b7 Northern industrial hub"
+  },
+  {
+    "kind": "epz",
+    "emoji": "\ud83c\udfd7\ufe0f",
+    "name": "Cumilla EPZ",
+    "x": 376.55,
+    "y": 408.79,
+    "lat": 23.438,
+    "lon": 91.192,
+    "note": "Cumilla industrial export zone"
+  },
+  {
+    "kind": "bridge",
+    "emoji": "\ud83c\udf09",
+    "name": "Padma Bridge",
+    "x": 281.49,
+    "y": 408.35,
+    "lat": 23.4442,
+    "lon": 90.2611,
+    "note": "6.15 km road-rail bridge linking Dhaka to SW Bangladesh"
+  },
+  {
+    "kind": "bridge",
+    "emoji": "\ud83c\udf09",
+    "name": "Jamuna Bridge",
+    "x": 232.62,
+    "y": 302.45,
+    "lat": 24.3986,
+    "lon": 89.7783,
+    "note": "4.8 km road-rail bridge linking central & NW Bangladesh"
+  },
+  {
+    "kind": "bridge",
+    "emoji": "\ud83c\udf09",
+    "name": "Karnaphuli Tunnel",
+    "x": 441.23,
+    "y": 542.13,
+    "lat": 22.23,
+    "lon": 91.812,
+    "note": "Underwater road tunnel beneath Karnaphuli River, Chattogram"
+  },
+  {
+    "kind": "epz",
+    "emoji": "\ud83c\udfd7\ufe0f",
+    "name": "National Special Economic Zone (Mirsharai)",
+    "x": 405.73,
+    "y": 483.17,
+    "lat": 22.765,
+    "lon": 91.472,
+    "note": "Chattogram \u00b7 BEZA flagship 30,000-acre coastal industrial economic zone"
+  },
+  {
+    "kind": "landport",
+    "emoji": "\ud83d\udec3",
+    "name": "Benapole Land Port",
+    "x": 141.87,
+    "y": 452.18,
+    "lat": 23.0419,
+    "lon": 88.8981,
+    "note": "Jashore \u00b7 Largest Bangladesh\u2013India bilateral land trade gateway"
+  },
+  {
+    "kind": "landport",
+    "emoji": "\ud83d\udec3",
+    "name": "Bhomra Land Port",
+    "x": 147.12,
+    "y": 489.57,
+    "lat": 22.705,
+    "lon": 88.953,
+    "note": "Satkhira \u00b7 High-volume SW land port near Kolkata corridor"
+  },
+  {
+    "kind": "landport",
+    "emoji": "\ud83d\udec3",
+    "name": "Burimari Land Port",
+    "x": 150.56,
+    "y": 78.1,
+    "lat": 26.418,
+    "lon": 88.947,
+    "note": "Lalmonirhat \u00b7 Tri-junction transit port to India, Bhutan & Nepal"
+  },
+  {
+    "kind": "landport",
+    "emoji": "\ud83d\udec3",
+    "name": "Hili Land Port",
+    "x": 155.86,
+    "y": 204.25,
+    "lat": 25.28,
+    "lon": 89.012,
+    "note": "Dinajpur \u00b7 North Bengal rail & freight border crossing"
+  },
+  {
+    "kind": "landport",
+    "emoji": "\ud83d\udec3",
+    "name": "Akhaura Land Port",
+    "x": 377.99,
+    "y": 360.23,
+    "lat": 23.876,
+    "lon": 91.209,
+    "note": "Brahmanbaria \u00b7 Eastern gateway linking Agartala & Chattogram Port"
+  },
+  {
+    "kind": "landport",
+    "emoji": "\ud83d\udec3",
+    "name": "Sonamasjid Land Port",
+    "x": 67.46,
+    "y": 249.81,
+    "lat": 24.859,
+    "lon": 88.141,
+    "note": "Chapainawabganj \u00b7 Rajshahi division stone & agro import gateway"
+  },
+  {
+    "kind": "landport",
+    "emoji": "\ud83d\udec3",
+    "name": "Tamabil Land Port",
+    "x": 459.04,
+    "y": 215.64,
+    "lat": 25.174,
+    "lon": 92.022,
+    "note": "Sylhet \u00b7 Dawki border stone & mineral transit port"
+  },
+  {
+    "kind": "landport",
+    "emoji": "\ud83d\udec3",
+    "name": "Banglabandha Land Port",
+    "x": 97.72,
+    "y": 52.67,
+    "lat": 26.642,
+    "lon": 88.414,
+    "note": "Panchagarh \u00b7 Northernmost Bangladesh\u2013India\u2013Nepal\u2013Bhutan corridor"
+  },
+  {
+    "kind": "epz",
+    "emoji": "\ud83c\udfd7\ufe0f",
+    "name": "Araihazar Japanese EZ",
+    "x": 321.32,
+    "y": 369.77,
+    "lat": 23.792,
+    "lon": 90.652,
+    "note": "Narayanganj \u00b7 Bangladesh Special Economic Zone (BSEZ)"
+  },
+  {
+    "kind": "epz",
+    "emoji": "\ud83c\udfd7\ufe0f",
+    "name": "Ghorashal\u2013Polash Urea Plant",
+    "x": 319.55,
+    "y": 348.72,
+    "lat": 23.982,
+    "lon": 90.635,
+    "note": "Narsingdi \u00b7 Largest modern green urea fertilizer complex"
+  },
+  {
+    "kind": "epz",
+    "emoji": "\ud83c\udfd7\ufe0f",
+    "name": "KAFCO Fertilizer & Export Hub",
+    "x": 444.31,
+    "y": 541.21,
+    "lat": 22.238,
+    "lon": 91.842,
+    "note": "Anwara, Chattogram \u00b7 Multinational ammonia-urea industrial complex"
+  },
+  {
+    "kind": "campus",
+    "emoji": "\ud83c\udf93",
+    "name": "University of Dhaka & BUET",
+    "x": 294.85,
+    "y": 376.34,
+    "lat": 23.733,
+    "lon": 90.392,
+    "note": "Dhaka \u00b7 Premier national research & engineering cluster"
+  },
+  {
+    "kind": "campus",
+    "emoji": "\ud83c\udf93",
+    "name": "University of Rajshahi & RUET",
+    "x": 117.0,
+    "y": 304.69,
+    "lat": 24.37,
+    "lon": 88.638,
+    "note": "Rajshahi \u00b7 Northwest flagship university & engineering campus"
+  },
+  {
+    "kind": "campus",
+    "emoji": "\ud83c\udf93",
+    "name": "University of Chattogram & CUET",
+    "x": 438.38,
+    "y": 515.45,
+    "lat": 22.471,
+    "lon": 91.787,
+    "note": "Hathazari / Raozan \u00b7 Southeast research & engineering hub"
+  },
+  {
+    "kind": "campus",
+    "emoji": "\ud83c\udf93",
+    "name": "BAU (Bangladesh Agri Univ.)",
+    "x": 299.37,
+    "y": 266.5,
+    "lat": 24.724,
+    "lon": 90.437,
+    "note": "Mymensingh \u00b7 National agricultural & food-security research hub"
+  },
+  {
+    "kind": "campus",
+    "emoji": "\ud83c\udf93",
+    "name": "SUST (Shahjalal Univ.)",
+    "x": 440.19,
+    "y": 244.22,
+    "lat": 24.918,
+    "lon": 91.832,
+    "note": "Sylhet \u00b7 Leading science, engineering & petroleum research campus"
+  },
+  {
+    "kind": "campus",
+    "emoji": "\ud83c\udf93",
+    "name": "Khulna Univ. & KUET",
+    "x": 206.84,
+    "y": 479.28,
+    "lat": 22.802,
+    "lon": 89.534,
+    "note": "Khulna \u00b7 Southwest science, marine & engineering cluster"
+  }
+]

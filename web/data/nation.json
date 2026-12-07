@@ -1,0 +1,93 @@
+{
+  "name": "Bangladesh",
+  "turn": "2025\u20132026",
+  "population": 175686899,
+  "census2022": 164924747,
+  "gdpUsd": 456319229256,
+  "gdpPerCapita": 2597,
+  "remittancesUsd": 33879048132,
+  "internetPct": 53.4,
+  "broadbandPer100": 8.09,
+  "hospitalBedsPer1k": 0.92,
+  "physiciansPer1k": 0.72,
+  "elecKwhPerCapita": 632.1,
+  "labor": {
+    "unemploymentRate": 3.78,
+    "bbsLfs2022Rate": 3.53,
+    "urbanRate": 4.19,
+    "ruralRate": 3.32,
+    "youthUnemp": 9.38,
+    "gradUnemp": 10.85,
+    "lfpr": 58.8,
+    "informalPct": 84.9,
+    "vulnerablePct": 57.35,
+    "history": [
+      {
+        "year": "2020",
+        "rate": 5.54
+      },
+      {
+        "year": "2021",
+        "rate": 5.46
+      },
+      {
+        "year": "2022",
+        "rate": 4.59
+      },
+      {
+        "year": "2023",
+        "rate": 3.35
+      },
+      {
+        "year": "2024",
+        "rate": 3.63
+      },
+      {
+        "year": "2025",
+        "rate": 3.78
+      }
+    ]
+  },
+  "yields": [
+    {
+      "key": "food",
+      "emoji": "\ud83c\udf3e",
+      "label": "Food",
+      "color": "#7fbf3f",
+      "unit": "workers",
+      "description": "Agricultural, forestry & fisheries workforce (44.3% of employment, World Bank ILO / BBS 2022)."
+    },
+    {
+      "key": "production",
+      "emoji": "\u2699\ufe0f",
+      "label": "Production",
+      "color": "#d9823b",
+      "unit": "workers",
+      "description": "Manufacturing, RMG, construction & industrial workforce (18.0% of employment, World Bank ILO / BEPZA)."
+    },
+    {
+      "key": "gold",
+      "emoji": "\ud83d\udcb0",
+      "label": "Gold",
+      "color": "#f2c94c",
+      "unit": "usd",
+      "description": "Estimated regional GDP share totaling World Bank 2025 Bangladesh GDP ($456.3B USD)."
+    },
+    {
+      "key": "science",
+      "emoji": "\ud83d\udd2c",
+      "label": "Science",
+      "color": "#4fa3e0",
+      "unit": "workers",
+      "description": "Professional, technical, IT, university & R&D workforce calibrated to World Bank services & BBS literacy."
+    },
+    {
+      "key": "culture",
+      "emoji": "\ud83c\udfad",
+      "label": "Culture",
+      "color": "#b07ce0",
+      "unit": "workers",
+      "description": "Arts, heritage, tourism, media & cultural sector workforce across Bangladesh's 64 districts."
+    }
+  ]
+}

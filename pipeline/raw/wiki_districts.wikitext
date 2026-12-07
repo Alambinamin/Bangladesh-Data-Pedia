@@ -1,0 +1,807 @@
+{{Short description|Second-level administrative divisions of Bangladesh}}
+{{Use dmy dates|date=September 2019}}
+{{Infobox subdivision type
+| name = Districts of Bangladesh
+| alt_name =
+| alt_name1 =
+| alt_name2 =
+| alt_name3 =
+| alt_name4 =
+| map = File:BD Map admin.svg
+| category = [[Administrative division]]s
+| territory = [[Bangladesh]]
+| upper_unit =
+| start_date = 1972
+| start_date1 =
+| start_date2 =
+| start_date3 =
+| start_date4 =
+| legislation_begin =
+| legislation_begin1 =
+| legislation_begin2 =
+| legislation_begin3 =
+| legislation_begin4 =
+| legislation_end =
+| legislation_end1 =
+| legislation_end2 =
+| legislation_end3 =
+| legislation_end4 =
+| end_date =
+| end_date1 =
+| end_date2 =
+| end_date3 =
+| end_date4 =
+| current_number = 64
+| number_date =
+| type1 =
+| status =
+| status1 =
+| exofficio =
+| exofficio1 =
+| population_range   = {{ubl|Highest: 14,734,701 ([[Dhaka District|Dhaka]])|Lowest: 481,106 ([[Bandarban District|Bandarban]])}}  
+| area_range = {{ubl|Largest: {{Convert|6116.11|sqkm|abbr=on}} ([[Rangamati District|Rangamati]])|Smallest: {{Convert|684.35|sqkm|abbr=on}} ([[Narayanganj District|Narayanganj]])}}
+| government = [[Deputy commissioner (Bangladesh)|Deputy commissioner]] (Administrator)
+| government1 = [[District councils of Bangladesh|Zila Parishad]] (Council)
+| government2 =
+| subdivision = [[Upazila | Upazila councils]] (500)
+| subdivision1 =
+| subdivision2 =
+}}
+
+{{Politics of Bangladesh}}
+The [[divisions of Bangladesh|divisions]] of [[Bangladesh]] are further divided into districts or {{Translit|bn|zilas}} ({{Langx|bn|জেলা}}).<ref>{{Cite web|title=Bangladesh – Government and society|url=https://www.britannica.com/place/Bangladesh|access-date=10 April 2021|website=[[Encyclopædia Britannica]]|language=en|archive-date=27 November 2011|archive-url=https://web.archive.org/web/20111127191644/http://www.britannica.com/EBchecked/topic/51736/Bangladesh/277578/Visual-art-and-architecture|url-status=live}}</ref> The headquarters of a district is called the district seat ({{Langx|bn|জেলা সদর|links=no|translit=zila sadar}}). There are 64 districts in Bangladesh. The districts are further subdivided into 500 subdistricts or [[upazila]]s.<ref name="Upazilla List">{{Cite web |title=Upazilla List|url=http://www.bangladesh.gov.bd/site/view/upazila-list/%E0%A6%89%E0%A6%AA%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE-%E0%A6%B8%E0%A6%AE%E0%A7%82%E0%A6%B9|access-date=10 April 2021|website=[[Bangladesh National Portal]]|archive-date=21 April 2021|archive-url=https://web.archive.org/web/20210421192359/https://bangladesh.gov.bd/site/view/upazila-list/%E0%A6%89%E0%A6%AA%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE-%E0%A6%B8%E0%A6%AE%E0%A7%82%E0%A6%B9|url-status=live}}</ref>
+
+==History==
+{{Main|East Pakistan#Administrative geography}}
+
+Before independence, Bangladesh (then known as East Pakistan) had 19 districts.
+
+=== English spelling change ===
+In April 2018, the government changed the English spelling of five districts to avoid inconsistencies in the Bengali and English spellings and to make them consistent with the Bengali pronunciation. The spellings have been changed from Bogra to Bogura, Barisal to Barishal, Jessore to Jashore, Chittagong to Chattogram and Comilla to Cumilla.<ref>{{cite news|date=3 April 2018|title=English spelling of five districts changed|work=[[The Independent (Bangladesh)]]|location=[[Dhaka]]|url=http://www.theindependentbd.com/post/144248|access-date=20 November 2018|archive-date=20 November 2018|archive-url=https://web.archive.org/web/20181120221140/http://www.theindependentbd.com/post/144248|url-status=live}}</ref>
+
+==Administration==
+
+===Deputy commissioner===
+A Deputy Commissioner (DC), popularly abbreviated to 'DC,' serves as the executive head of the district. Individuals appointed to the role are selected by the government from the Deputy Secretary BCS Administration Cadre.
+
+===District councils===
+{{main|District Councils of Bangladesh}}
+
+A district council (or ''zila parishad'') is a local government body at the district level.<ref name=Banglapedia>{{Cite Banglapedia|article=Local Government}}</ref> The Bengali word ''parishad'' means council and ''zila parishad'' translates to ''district council''.
+
+The functions of a district council include the construction and maintenance of roads and bridges. They are also responsible for building hospitals, dispensaries, schools, and other educational institutions. In addition, district councils oversee health facilities and sanitation projects, as well as the installation of tube wells for drinking water. They also manage rest houses and coordinate activities among the Union Parishads within the district.
+
+==Timeline of creation==
+; 1666
+
+* [[Greater Chittagong|Chittagong District]]<ref name="ctg">{{Cite Banglapedia|article=Chittagong District}}</ref>
+
+; 1769
+
+* [[Rangpur District]]<ref>{{cite book|last=Khan|first=Shamsuzzaman|script-title=bn:বাংলাদেশ লোকজ সংস্কৃতি গ্রন্থমালা : রংপুর|publisher=Bangla Academy|year=2014|editor1-last=Abdul Jalil|editor1-first= Muhammad}}</ref>
+
+; 1772
+
+* [[Dhaka District]]
+* [[Rajshahi District]]<ref>{{Cite Banglapedia|article=Rajshahi District}}</ref>
+
+; 1781
+
+* [[Jessore District]]<ref>{{Cite Banglapedia|article=Jessore District}}</ref>
+
+;1782
+
+* [[Sylhet District]]<ref name="syl">{{Cite Banglapedia|article=Sylhet District}}</ref>
+
+; 1786
+
+* [[Dinajpur District, Bangladesh|Dinajpur District]]<ref name="dinaj">{{Cite Banglapedia|article=Dinajpur District}}</ref>
+* [[Faridpur District]]<ref>{{Cite Banglapedia|article=Faridpur District}}</ref>
+
+; 1787
+
+* [[Mymensingh District]]<ref name="mymensingh">{{Cite web|script-title=bn:এক নজরে জেলা|trans-title=District at a Glance|url=http://www.mymensingh.gov.bd/site/page/3012283d-1e86-11e7-8f57-286ed488c766/%E0%A6%8F%E0%A6%95%20%E0%A6%A8%E0%A6%9C%E0%A6%B0%E0%A7%87%20%E0%A6%9C%E0%A7%87%E0%A6%B2%E0%A6%BE|access-date=19 July 2019|website=[[Mymensingh District]]|language=bn|archive-date=19 July 2019|archive-url=https://web.archive.org/web/20190719235758/http://www.mymensingh.gov.bd/site/page/3012283d-1e86-11e7-8f57-286ed488c766/%25E0%25A6%258F%25E0%25A6%2595%2520%25E0%25A6%25A8%25E0%25A6%259C%25E0%25A6%25B0%25E0%25A7%2587%2520%25E0%25A6%259C%25E0%25A7%2587%25E0%25A6%25B2%25E0%25A6%25BE|url-status=live}}</ref>
+
+; 1790
+* [[Comilla District|Tipperah District (now Comilla District)]]<ref>{{Cite Banglapedia|article=Comilla District}}</ref>
+
+; 1797
+* [[Barisal District|Bakerganj District (now Barisal District)]]<ref>{{Cite Banglapedia|article=Barisal District}}</ref>
+
+; 1821
+
+* [[Bogra District|Bogra District]] was established from parts of Rajshahi, Rangpur, and Dinajpur districts<ref name="bogra">{{Cite Banglapedia|article=Bogra District}}</ref>
+
+;1822
+
+* [[Noakhali District]] was split from Tipperah district (now [[Comilla District]])<ref>{{Cite Banglapedia|article=Noakhali District}}</ref>
+
+; 1832
+
+* [[Pabna District]] was split from Rajshahi district<ref>{{Cite Banglapedia|article=Pabna District}}</ref>
+
+; 1860
+
+* [[Rangamati Hill District|Chittagong Hill Tracts District (now Rangamati District)]] was split from Chittagong district<ref name="ctg" />
+
+; 1882
+
+* [[Khulna District]] was established from parts of [[24 Parganas]] and Jessore districts<ref>{{Cite Banglapedia|article=Khulna District}}</ref>
+
+; 1947
+
+* [[Kushtia District]] was established from [[Nadia district]]<ref>{{Cite Banglapedia|article=Kushtia District}}</ref>
+
+; 1969
+
+* [[Patuakhali District|Patuakhali District]] was split from [[Barisal District]]<ref>{{Cite Banglapedia|article=Patuakhali District}}</ref>
+* [[Tangail District]] was split from [[Mymensingh district]]<ref name="mymensingh" />
+
+; 1971
+
+* Dhaka Division: Dhaka district, Faridpur district, Mymensingh district, Tangail district
+* Chittagong Division: Hill Tracts district, Chittagong district, Comilla district, Noakhali district, Sylhet district
+* Rajshahi Division: Bogra district, Dinajpur district, Rajshahi district, Rangpur district, Pabna district
+* Khulna Division: Barisal district, Jessore district, Khulna district, Kushtia district, Patuakhali district
+
+;1978
+* [[Jamalpur District|Jamalpur District]] was split from Mymensingh district
+
+;1980
+* [[Panchagarh District|Panchagarh District]] was split from Dinajpur district<ref name="dinaj" />
+
+;1981
+* [[Bandarban District|Bandarban District]] was split from Rangamati district
+
+;1983
+* [[Khagrachhari District|Khagrachhari District]] was split from Rangamati district
+
+; 1984
+* [[Sirajganj District|Sirajganj District]] was split from Pabna district<ref>{{Cite Banglapedia|article=Sirajganj District}}</ref>
+* [[Gopalganj District, Bangladesh|Gopalganj]], [[Rajbari District|Rajbari]], [[Madaripur District|Madaripur]] and [[Shariatpur District|Shariatpur]] districts were split from Faridpur district
+* [[Kishoreganj District|Kishoreganj]] and [[Netrokona District|Netrokona]] districts were split from Mymensingh district<ref name="mymensingh" />
+* [[Nilphamari District|Nilphamari]], [[Gaibandha District|Gaibandha]], [[Kurigram District|Kurigram]] and [[Lalmonirhat District|Lalmonirhat]] districts were split from Rangpur district
+* [[Thakurgaon District|Thakurgaon District]] was split from Dinajpur district<ref name="dinaj" />
+* [[Chapai Nawabganj District|Chapai Nawabganj]], [[Naogaon District|Naogaon]] and [[Natore District|Natore]] districts were split from Rajshahi District
+* [[Brahmanbaria District|Brahmanbaria]] and [[Chandpur District|Chandpur districts]] were split from Comilla district<ref>{{Cite Banglapedia|article=Brahmanbaria District}}</ref>
+* [[Gazipur District|Gazipur]],  [[Narayanganj District|Narayanganj]], [[Manikganj District|Manikganj]], [[Munshiganj District|Munshiganj]] and [[Narsingdi District|Narsingdi]] districts were split from Dhaka district
+* [[Sherpur District|Sherpur District]] was split from Jamalpur district
+* [[Chuadanga District|Chuadanga]] and [[Meherpur District|Meherpur]] districts were split from Kushtia district
+* [[Cox's Bazar District|Cox's Bazar District]] was split from Chittagong district<ref>{{Cite Banglapedia|article=Cox's Bazar District}}</ref>
+* [[Bagerhat District|Bagerhat]] and [[Satkhira District|Satkhira]] districts were split from Khulna district
+* [[Joypurhat District|Joypurhat District]] was split from [[Bogra District]]<ref>{{cite Banglapedia|article=Joypurhat_District}}</ref>
+* [[Lakshmipur District|Lakshmipur]] and [[Feni District|Feni]] districts were split from Noakhali district
+* [[Barguna District|Barguna]] and [[Bhola District|Bhola]] districts was split from Patuakhali district
+* [[Pirojpur District|Pirojpur]] and [[Jhalokati District|Jhalokati]] districts were spilt from Barisal district
+* [[Jhenaidah District|Jhenaidah]], [[Magura District|Magura]] and [[Narail District|Narail]] districts were split from Jessore district
+* [[Habiganj District|Habiganj]], [[Moulvibazar District|Moulvibazar]] and [[Sunamganj District|Sunamganj]] districts were split from Sylhet district<ref name="syl" />
+
+==List of districts==
+{{table alignment}}
+{{sticky header}}
+{{static row numbers}}
+{| class="wikitable sortable col3center col4right col5right col6right col7right col8right col9right col10right sticky-header static-row-numbers static-row-header-hash static-row-numbers-center"
+!Division
+!District
+!class="unsortable"|Map
+!Est.
+!Area
+(km<sup>2</sup>)<ref name=":0">{{Cite web |date=2011 |title=Table 3.2.3: Area, Number of Household, Enumerated Population and Density with Rank by Division and Zila, 2011 |url=http://203.112.218.65:8008/WebTestApplication/userfiles/Image/PopCenZilz2011/NRV-1Report2011.pdf |url-status=live |archive-url=https://web.archive.org/web/20220404115714/http://203.112.218.65:8008/WebTestApplication/userfiles/Image/PopCenZilz2011/NRV-1Report2011.pdf |archive-date=4 April 2022 |access-date=5 February 2022 |website= |series=Population and Housing Census 2011 National Report - Volume 1 |publisher=Bangladesh Bureau of Statistics |pages=27–28}}</ref>
+!Population
+(2022)<ref name="2022census-prelim">{{Cite book |url=https://drive.google.com/file/d/1Vhn2t_PbEzo5-NDGBeoFJq4XCoSzOVKg/view |title=Population and Housing Census 2022: Preliminary Report |date=August 2022 |publisher=[[Bangladesh Bureau of Statistics]] |isbn=978-984-35-2977-0 |pages=45–46 |access-date=18 May 2023 |archive-url=https://web.archive.org/web/20230114054043/https://drive.google.com/file/d/1Vhn2t_PbEzo5-NDGBeoFJq4XCoSzOVKg/view |archive-date=14 January 2023 |url-status=live}}</ref>
+!Density
+(/km<sup>2</sup>)<ref name="2022census-prelim" />
+!Seats in 
+Parlament
+!No. of 
+Upazila <ref name="Upazilla List" />
+|-
+| rowspan="13" |[[Dhaka Division|Dhaka]]
+| style="text-align:left;" |[[Dhaka District|Dhaka]]
+|[[File:BD Dhaka District locator map.svg|75px|Dhaka District]]
+| style="text-align:center;" |1772
+| style="text-align:right;" |1464
+|14,734,701
+|?
+|20
+|5
+|-
+|[[Faridpur District|Faridpur]]
+|[[File:BD Faridpur District locator map.svg|75px|Faridpur District]]
+|1786
+|2053
+|2,162,876
+|1054
+|4
+|9
+|-
+|[[Tangail District|Tangail]]
+|[[File:BD Tangail District locator map.svg|75px|Tangail District]]
+|1969
+|3414
+|4,037,608
+|1183
+|8
+|12
+|-
+|[[Gazipur District|Gazipur]]
+|[[File:BD Gazipur District locator map.svg|75px|Gazipur District]]
+|1984
+|1806
+|5,263,474
+|2914
+|5
+|5
+|-
+|[[Narayanganj District|Narayanganj]]
+|[[File:BD Narayanganj District locator map.svg|75px|Narayanganj District]]
+|1984
+|684
+|3,909,138
+|5712
+|5
+|5
+|-
+|[[Kishoreganj District|Kishoreganj]]
+|[[File:BD Kishoreganj District locator map.svg|75px|Kishoreganj District]]
+|1984
+|2689
+|3,267,630
+|1215
+|6
+|13
+|-
+|[[Narsingdi District|Narsingdi]]
+|[[File:BD Narsingdi District locator map.svg|75px|Narsingdi District]]
+|1984
+|1150
+|2,584,452
+|2247
+|5
+|6
+|-
+|[[Munshiganj District|Munshiganj]]
+|[[File:BD Munshiganj District locator map.svg|75px|Munshiganj District]]
+|1984
+|1004
+|1,625,418
+|1618
+|3
+|6
+|-
+|[[Manikganj District|Manikganj]]
+|[[File:BD Manikganj District locator map.svg|75px|Manikganj District]]
+|1984
+|1384
+|1,558,024
+|1126
+|3
+|7
+|-
+|[[Gopalganj District, Bangladesh|Gopalganj]]
+|[[File:BD Gopalganj District locator map.svg|75px|Gopalganj District]]
+|1984
+|1469
+|1,295,053
+|882
+|3
+|5
+|-
+|[[Shariatpur District|Shariatpur]]
+|[[File:BD Shariatpur District locator map.svg|75px|Shariatpur District]]
+|1984
+|1174
+|1,294,561
+|1103
+|3
+|6
+|-
+|[[Madaripur District|Madaripur]]
+|[[File:BD Madaripur District locator map.svg|75px|Madaripur District]]
+|1984
+|1125
+|1,293,027
+|1149
+|3
+|5
+|-
+|[[Rajbari District|Rajbari]]
+|[[File:BD Rajbari District locator map.svg|75px|Rajbari District]]
+|1984
+|1092
+|1,189,821
+|1089
+|2
+|5
+|-
+| rowspan="11" |[[Chittagong Division|Chittagong]]
+| style="text-align:left;" |[[Chittagong District|Chittagong]]
+|[[File:BD Chittagong District locator map.svg|75px|Chittagong District]]
+| style="text-align:center;" |1666
+| style="text-align:right;" |5283
+|9,169,464
+|1736
+|16
+|15
+|-
+|[[Comilla District|Cumilla]]
+|[[File:BD Comilla District locator map.svg|75px|Comilla District]]
+|1790
+|3146
+|6,212,216
+|1974
+|11
+|17
+|-
+|[[Noakhali District|Noakhali]]
+|[[File:BD Noakhali District locator map.svg|75px|Noakhali District]]
+|1822
+|3686
+|3,625,252
+|984
+|6
+|9
+|-
+|[[Rangamati District|Rangamati]]
+|[[File:BD Rangamati District locator map.svg|75px|Rangamati District]]
+|1860
+|6116
+|647,587
+|106
+|1
+|10
+|-
+|[[Bandarban District|Bandarban]]
+|[[File:BD Bandarban District locator map.svg|75px|Bandarban District]]
+|1981
+|4479
+|481,109
+|107
+|1
+|7
+|-
+|[[Khagrachhari District|Khagrachhari]]
+|[[File:BD Khagrachari District locator map.svg|101x101px|Khagrachhari District]]
+|1983
+|2749
+|714,119
+|260
+|1
+|9
+|-
+|[[Brahmanbaria District|Brahmanbaria]]
+|[[File:BD Brahmanbaria District locator map.svg|75px|Brahmanbaria District]]
+|1984
+|1881
+|3,306,559
+|1758
+|6
+|9
+|-
+|[[Cox's Bazar District|Cox's Bazar]]
+|[[File:BD Cox's Bazar District locator map.svg|75px|Cox's Bazar District]]
+|1984
+|2492
+|2,823,265
+|1133
+|4
+|9
+|-
+|[[Chandpur District|Chandpur]]
+|[[File:BD Chandpur District locator map.svg|75px|Chandpur District]]
+|1984
+|1645
+|2,635,748
+|1602
+|5
+|8
+|-
+|[[Lakshmipur District|Lakshmipur]]
+|[[File:BD Lakshmipur District locator map.svg|75px|Lakshmipur District]]
+|1984
+|1440
+|1,938,111
+|1346
+|4
+|5
+|-
+|[[Feni District|Feni]]
+|[[File:BD Feni District locator map.svg|75px|Feni District]]
+|1984
+|990
+|1,648,896
+|1665
+|3
+|6
+|-
+| rowspan="8" |[[Rajshahi Division|Rajshahi]]
+| style="text-align:left;" |[[Rajshahi District|Rajshahi]]
+|[[File:BD Rajshahi District locator map.svg|75px|Rajshahi District]]
+| style="text-align:center;" |1772
+| style="text-align:right;" |2425
+|2,915,013
+|1202
+|6
+|9
+|-
+|[[Bogura District|Bogura]]
+|[[File:BD Bogura District locator map.svg|75px|Bogura District]]
+|1821
+|2899
+|3,734,300
+|1288
+|7
+|13
+|-
+|[[Pabna District|Pabna]]
+|[[File:BD Pabna District locator map.svg|75px|Pabna District]]
+|1832
+|2376
+|2,909,622
+|1225
+|5
+|9
+|-
+|[[Joypurhat District|Joypurhat]]
+|[[File:BD Joypurhat District locator map.svg|75px|Joypurhat District]]
+|1984
+|1012
+|956,430
+|945
+|6
+|5
+|-
+|[[Sirajganj District|Sirajganj]]
+|[[File:BD Sirajganj District locator map.svg|75px|Sirajganj District]]
+|1984
+|2402
+|3,357,708
+|1398
+|6
+|9
+|-
+|[[Naogaon District|Naogaon]]
+|[[File:BD Naogaon District locator map.svg|75px|Naogaon District]]
+|1984
+|3436
+|2,784,598
+|811
+|4
+|11
+|-
+|[[Natore District|Natore]]
+|[[File:BD Natore District locator map.svg|75px|Natore District]]
+|1984
+|1900
+|1,859,921
+|979
+|3
+|7
+|-
+|[[Chapai Nawabganj District|Chapai Nawabganj]]
+|[[File:BD Chapai Nawabganj District locator map.svg|75px|Chapai Nawabganj District]]
+|1984
+|1703
+|1,835,527
+|1078
+|2
+|5
+|-
+| rowspan="10" |[[Khulna Division|Khulna]]
+| style="text-align:left;" |[[Jashore District|Jashore]]
+|[[File:BD Jashore District locator map.svg|75px|Jashore District]]
+| style="text-align:center;" |1781
+| style="text-align:right;" |2607
+|3,076,849
+|1181
+|6
+|8
+|-
+|[[Khulna District|Khulna]]
+|[[File:BD Khulna District locator map.svg|75px|Khulna District]]
+|1882
+|4394
+|2,613,385
+|595
+|6
+|9
+|-
+|[[Kushtia District|Kushtia]]
+|[[File:BD Kushtia District locator map.svg|75px|Kushtia District]]
+|1947
+|1609
+|2,149,692
+|1336
+|4
+|6
+|-
+|[[Satkhira District|Satkhira]]
+|[[File:BD Satkhira District locator map.svg|75px|Satkhira District]]
+|1984
+|3817
+|2,196,581
+|574
+|4
+|7
+|-
+|[[Jhenaidah District|Jhenaidah]]
+|[[File:BD Jhenaidah District locator map.svg|75px|Jhenaidah District]]
+|1984
+|1965
+|1,771,304
+|902
+|4
+|6
+|-
+|[[Bagerhat District|Bagerhat]]
+|[[File:BD Bagerhat District locator map.svg|75px|Bagerhat District]]
+|1984
+|3959
+|1,613,079
+|407
+|4
+|9
+|-
+|[[Chuadanga District|Chuadanga]]
+|[[File:BD Chuadanga District locator map.svg|75px|Chuadanga District]]
+|1984
+|1174
+|1,234,066
+|1051
+|2
+|4
+|-
+|[[Magura District|Magura]]
+|[[File:BD Magura District locator map.svg|75px|Magura District]]
+|1984
+|1039
+|1,033,115
+|994
+|2
+|4
+|-
+|[[Narail District|Narail]]
+|[[File:BD Narail District locator map.svg|75px|Narail District]]
+|1984
+|968
+|788,673
+|815
+|2
+|3
+|-
+|[[Meherpur District|Meherpur]]
+|[[File:BD Meherpur District locator map.svg|75px|Meherpur District]]
+|1984
+|742
+|705,356
+|951
+|2
+|3
+|-
+| rowspan="6" |[[Barisal Division|Barisal]]
+| style="text-align:left;" |[[Barishal District|Barishal]]
+|[[File:BD Barishal District locator map.svg|75px|Barishal District]]
+| style="text-align:center;" |1797
+| style="text-align:right;" |2785
+|2,570,450
+|923
+|6
+|10
+|-
+|[[Patuakhali District|Patuakhali]]
+|[[File:BD Patuakhali District locator map.svg|75px|Patuakhali District]]
+|1969
+|3221
+|1,727,254
+|536
+|4
+|8
+|-
+|[[Bhola District|Bhola]]
+|[[File:BD Bhola District locator map.svg|75px|Bhola District]]
+|1984
+|3403
+|1,932,514
+|568
+|4
+|7
+|-
+|[[Pirojpur District|Pirojpur]]
+|[[File:BD Pirojpur District locator map.svg|75px|Pirojpur District]]
+|1984
+|1278
+|1,198,193
+|938
+|3
+|7
+|-
+|[[Barguna District|Barguna]]
+|[[File:BD Barguna District locator map.svg|75px|Barguna District]]
+|1984
+|1831
+|1,010,530
+|552
+|2
+|6
+|-
+|[[Jhalokati District|Jhalokati]]
+|[[File:BD Jhalokati District locator map.svg|75px|Jhalokati District]]
+|1984
+|707
+|661,161
+|935
+|2
+|4
+|-
+| rowspan="4" |[[Sylhet Division|Sylhet]]
+| style="text-align:left;" |[[Sylhet District|Sylhet]]
+|[[File:BD Sylhet District locator map.svg|75px|Sylhet District]]
+| style="text-align:center;" |1782
+| style="text-align:right;" |3452
+|3,857,037
+|1117
+|6
+|13
+|-
+|[[Sunamganj District|Sunamganj]]
+|[[File:BD Sunamganj District locator map.svg|75px|Sunamganj District]]
+|1984
+|3747
+|2,695,495
+|719
+|5
+|12
+|-
+|[[Habiganj District|Habiganj]]
+|[[File:BD Habiganj District locator map.svg|75px|Habiganj District]]
+|1984
+|2637
+|2,358,886
+|895
+|4
+|9
+|-
+|[[Moulvibazar District|Moulvibazar]]
+|[[File:BD Moulvibazar District locator map.svg|75px|Moulvibazar District]]
+|1984
+|2799
+|2,123,445
+|759
+|4
+|7
+|-
+| rowspan="8" |[[Rangpur Division|Rangpur]]
+| style="text-align:left;" |[[Rangpur District|Rangpur]]
+|[[File:BD Rangpur District locator map.svg|75px|Rangpur District]]
+| style="text-align:center;" |1769
+| style="text-align:right;" |2401
+|3,169,615
+|1320
+|6
+|8
+|-
+|[[Nilphamari District|Nilphamari]]
+|[[File:BD Nilphamari District locator map.svg|75px|Nilphamari District]]
+|1984
+|1547
+|3,092,567
+|1353
+|4
+|6
+|-
+|[[Dinajpur District, Bangladesh|Dinajpur]]
+|[[File:BD Dinajpur District locator map.svg|75px|Dinajpur District]]
+|1786
+|3444
+|3,315,238
+|963
+|6
+|13
+|-
+|[[Thakurgaon District|Thakurgaon]]
+|[[File:BD Thakurgaon District locator map.svg|75px|Thakurgaon District]]
+|1984
+|1781
+|1,533,894
+|861
+|3
+|5
+|-
+|[[Gaibandha District|Gaibandha]]
+|[[File:BD Gaibandha District locator map.svg|75px|Gaibandha District]]
+|1984
+|2115
+|2,562,232
+|1212
+|5
+|7
+|-
+|[[Kurigram District|Kurigram]]
+|[[File:BD Kurigram District locator map.svg|75px|Kurigram District]]
+|1984
+|2245
+|2,329,161
+|1037
+|4
+|9
+|-
+|[[Lalmonirhat District|Lalmonirhat]]
+|[[File:BD Lalmonirhat District locator map.svg|75px|Lalmonirhat District]]
+|1984
+|1247
+|1,428,406
+|1145
+|3
+|5
+|-
+|[[Panchagarh District|Panchagarh]]
+|[[File:BD Panchagarh District locator map.svg|75px|Panchagarh District]]
+|1980
+|1405
+|1,179,843
+|840
+|2
+|5
+|-
+| rowspan="4" |[[Mymensingh Division|Mymensingh]]
+| style="text-align:left;" |[[Mymensingh District|Mymensingh]]
+|[[File:BD Mymensingh District locator map.svg|75px|Mymensingh District]]
+| style="text-align:center;" |1787
+| style="text-align:right;" |4395
+|5,899,052
+|1342
+|11
+|13
+|-
+|[[Jamalpur District|Jamalpur]]
+|[[File:BD Jamalpur District locator map.svg|75px|Jamalpur District]]
+|1978
+|2115
+|2,499,737
+|1182
+|5
+|7
+|-
+|[[Netrokona District|Netrokona]]
+|[[File:BD Netrokona District locator map.svg|75px|Netrokona District]]
+|1984
+|2794
+|2,324,856
+|832
+|5
+|10
+|-
+|[[Sherpur District|Sherpur]]
+|[[File:BD Sherpur District locator map.svg|75px|Sherpur District]]
+|1984
+|1365
+|1,501,853
+|1101
+|3
+|5
+|- class="sortbottom"
+! colspan="4" style="text-align:left;" |Total
+! align="right" style="text-align:right;" |147,556
+! align="right" style="text-align:right;" |164,924,071
+! align="right" style="text-align:right;" |1,118
+! align="right" style="text-align:right;" |300
+! align="right" style="text-align:right;" |495
+|}
+
+== See also ==
+* [[Divisions of Bangladesh]]
+* [[Upazilas of Bangladesh]]
+* [[Villages of Bangladesh]]
+* [[Administrative geography of Bangladesh]]
+==References==
+{{Reflist}}
+
+{{Divisions and districts of Bangladesh}}
+{{Articles on second-level administrative divisions of Asian countries}}
+{{Bangladesh topics}}
+
+[[Category:Districts of Bangladesh| ]]
+[[Category:Subdivisions of Bangladesh]]
+[[Category:Lists of subdivisions of Bangladesh|Districts]]
+[[Category:Administrative divisions in Asia|Bangladesh 2]]
+[[Category:Second-level administrative divisions by country|Districts, Bangladesh]]

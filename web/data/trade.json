@@ -1,0 +1,101 @@
+[
+  {
+    "from": "Dhaka",
+    "to": "Chattogram",
+    "label": "Primary Industrial & Port Corridor (N1 / Rail)",
+    "x0": 296.93,
+    "y0": 367.78,
+    "x1": 438.12,
+    "y1": 528.1
+  },
+  {
+    "from": "Dhaka",
+    "to": "Narayanganj",
+    "label": "River & RMG Manufacturing Belt",
+    "x0": 296.93,
+    "y0": 367.78,
+    "x1": 305.87,
+    "y1": 388.44
+  },
+  {
+    "from": "Dhaka",
+    "to": "Gazipur",
+    "label": "Northern RMG & Hi-Tech Corridor",
+    "x0": 296.93,
+    "y0": 367.78,
+    "x1": 297.72,
+    "y1": 346.76
+  },
+  {
+    "from": "Dhaka",
+    "to": "Khulna",
+    "label": "Padma Bridge \u2013 Mongla Seaport Corridor",
+    "x0": 296.93,
+    "y0": 367.78,
+    "x1": 207.52,
+    "y1": 474.46
+  },
+  {
+    "from": "Dhaka",
+    "to": "Patuakhali",
+    "label": "Padma Bridge \u2013 Payra Port Corridor",
+    "x0": 296.93,
+    "y0": 367.78,
+    "x1": 288.47,
+    "y1": 528.54
+  },
+  {
+    "from": "Dhaka",
+    "to": "Bogura",
+    "label": "Jamuna Bridge \u2013 North Bengal Agro Corridor",
+    "x0": 296.93,
+    "y0": 367.78,
+    "x1": 191.69,
+    "y1": 252.58
+  },
+  {
+    "from": "Bogura",
+    "to": "Rangpur",
+    "label": "Northern Transit & Uttara EPZ Link",
+    "x0": 191.69,
+    "y0": 252.58,
+    "x1": 182.75,
+    "y1": 153.06
+  },
+  {
+    "from": "Dhaka",
+    "to": "Sylhet",
+    "label": "Energy & Remittance Corridor (N2)",
+    "x0": 296.93,
+    "y0": 367.78,
+    "x1": 443.92,
+    "y1": 246.74
+  },
+  {
+    "from": "Dhaka",
+    "to": "Jashore",
+    "label": "Benapole Land Port Trade Route",
+    "x0": 296.93,
+    "y0": 367.78,
+    "x1": 174.61,
+    "y1": 438.68
+  },
+  {
+    "from": "Chattogram",
+    "to": "Cox's Bazar",
+    "label": "Matarbari Deep-Sea & Coastal Corridor",
+    "x0": 438.12,
+    "y0": 528.1,
+    "x1": 471.29,
+    "y1": 641.12
+  },
+  {
+    "from": "Rajshahi",
+    "to": "Pabna",
+    "label": "Padma Valley Academic & Nuclear Power Link",
+    "x0": 113.58,
+    "y0": 304.15,
+    "x1": 177.43,
+    "y1": 345.6
+  }
+]

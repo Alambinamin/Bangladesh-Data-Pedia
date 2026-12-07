@@ -1,0 +1,119 @@
+[
+  {
+    "name": "Dhaka Cantonment",
+    "role": "Army HQ & Logistics",
+    "lat": 23.817,
+    "lon": 90.402,
+    "x": 295.86,
+    "y": 367.03,
+    "note": "Bangladesh Army Headquarters & Kurmitola garrison"
+  },
+  {
+    "name": "Savar Cantonment",
+    "role": "9th Infantry Div",
+    "lat": 23.913,
+    "lon": 90.268,
+    "x": 282.23,
+    "y": 356.39,
+    "note": "Major western Dhaka armored & infantry garrison"
+  },
+  {
+    "name": "Gazipur BOF & Rajendrapur",
+    "role": "Ordnance & Logistics",
+    "lat": 24.084,
+    "lon": 90.422,
+    "x": 297.89,
+    "y": 337.44,
+    "note": "Bangladesh Ordnance Factories & BIPSOT peacekeeper training"
+  },
+  {
+    "name": "Chattogram Cantonment & BNS Issa Khan",
+    "role": "24th Inf & Navy HQ",
+    "lat": 22.392,
+    "lon": 91.816,
+    "x": 441.46,
+    "y": 524.18,
+    "note": "Chattogram Hill Tracts command & main Bangladesh Navy fleet base"
+  },
+  {
+    "name": "Cumilla (Mainamati) Cantonment",
+    "role": "33rd Infantry Div",
+    "lat": 23.47,
+    "lon": 91.116,
+    "x": 368.77,
+    "y": 405.28,
+    "note": "Historic eastern corridor garrison near Lalmai hills"
+  },
+  {
+    "name": "Sylhet (Jalalabad) Cantonment",
+    "role": "17th Infantry Div",
+    "lat": 24.918,
+    "lon": 91.926,
+    "x": 449.68,
+    "y": 244.12,
+    "note": "North-east Haor & Surma valley command"
+  },
+  {
+    "name": "Jashore Cantonment",
+    "role": "55th Infantry Div",
+    "lat": 23.186,
+    "lon": 89.166,
+    "x": 169.44,
+    "y": 436.47,
+    "note": "South-western garrison & BAF Matiur Rahman air academy"
+  },
+  {
+    "name": "BNS Titumir & Mongla Naval",
+    "role": "Khulna Naval Command",
+    "lat": 22.79,
+    "lon": 89.56,
+    "x": 209.5,
+    "y": 480.63,
+    "note": "SW riverine & Bay of Bengal naval patrol base"
+  },
+  {
+    "name": "Bogura (Majhira) Cantonment",
+    "role": "11th Infantry Div",
+    "lat": 24.782,
+    "lon": 89.383,
+    "x": 192.84,
+    "y": 259.74,
+    "note": "North Bengal armored & artillery training center"
+  },
+  {
+    "name": "Rangpur Cantonment",
+    "role": "66th Infantry Div",
+    "lat": 25.758,
+    "lon": 89.222,
+    "x": 177.43,
+    "y": 151.46,
+    "note": "Teesta corridor northern defense command"
+  },
+  {
+    "name": "Ghatail Cantonment",
+    "role": "19th Infantry Div",
+    "lat": 24.478,
+    "lon": 90.025,
+    "x": 257.65,
+    "y": 293.73,
+    "note": "Tangail \u2013 Madhupur central garrison"
+  },
+  {
+    "name": "Ramu Cantonment",
+    "role": "10th Infantry Div",
+    "lat": 21.441,
+    "lon": 92.104,
+    "x": 472.4,
+    "y": 629.16,
+    "note": "Cox's Bazar southern coastal & Teknaf defense"
+  },
+  {
+    "name": "Barishal Cantonment (Lebukhali)",
+    "role": "7th Infantry Div",
+    "lat": 22.46,
+    "lon": 90.34,
+    "x": 289.54,
+    "y": 517.42,
+    "note": "Lebukhali, Patuakhali southern delta garrison"
+  }
+]

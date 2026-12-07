@@ -1,0 +1,475 @@
+{
+  "vintage": "BBS 2022 Census \u00b7 LFS 2022\u201324 \u00b7 HIES 2022 \u00b7 World Bank 2025 \u00b7 Sentinel-2 10m \u00b7 Terrarium DEM",
+  "groups": [
+    {
+      "id": "people",
+      "label": "People"
+    },
+    {
+      "id": "prosperity",
+      "label": "Prosperity"
+    },
+    {
+      "id": "knowledge",
+      "label": "Knowledge"
+    },
+    {
+      "id": "life",
+      "label": "Daily Life"
+    },
+    {
+      "id": "faith",
+      "label": "Faith"
+    },
+    {
+      "id": "land",
+      "label": "Land"
+    },
+    {
+      "id": "hazards",
+      "label": "Hazards"
+    }
+  ],
+  "lenses": [
+    {
+      "id": "density",
+      "label": "Population Density",
+      "group": "people",
+      "unit": "people / km\u00b2",
+      "source": "bbs_2022",
+      "method": "direct",
+      "granularity": "District Census (BBS 2022) + Urban Gradient",
+      "scale": "log",
+      "stops": [
+        150,
+        800,
+        1800,
+        5000,
+        18000
+      ],
+      "colors": [
+        "#1e3547",
+        "#2b6e78",
+        "#5da863",
+        "#e2b842",
+        "#e85d3f"
+      ]
+    },
+    {
+      "id": "pop_growth",
+      "label": "Pop. Growth (2011\u201322)",
+      "group": "people",
+      "unit": "%",
+      "source": "bbs_hist",
+      "method": "direct",
+      "granularity": "District Census (2011\u20132022)",
+      "stops": [
+        0,
+        8,
+        14,
+        22,
+        35
+      ],
+      "colors": [
+        "#2b4c7e",
+        "#4ea8de",
+        "#52b788",
+        "#e9c46a",
+        "#e76f51"
+      ]
+    },
+    {
+      "id": "working_age",
+      "label": "Working Age (15\u201364)",
+      "group": "people",
+      "unit": "%",
+      "source": "hdx_2022",
+      "method": "direct",
+      "granularity": "District Census Age Brackets (ADM2)",
+      "stops": [
+        58,
+        62,
+        65,
+        69,
+        74
+      ],
+      "colors": [
+        "#2c3048",
+        "#3d5a80",
+        "#5aa9e6",
+        "#90e0ef",
+        "#f4d35e"
+      ]
+    },
+    {
+      "id": "youth",
+      "label": "Youth Share (0\u201319)",
+      "group": "people",
+      "unit": "%",
+      "source": "hdx_2022",
+      "method": "direct",
+      "granularity": "District Census Age Brackets (ADM2)",
+      "stops": [
+        30,
+        35,
+        39,
+        43,
+        47
+      ],
+      "colors": [
+        "#2b2d42",
+        "#5c4d7d",
+        "#9d4edd",
+        "#e0aaff",
+        "#ff9e00"
+      ]
+    },
+    {
+      "id": "gdp_density",
+      "label": "Economic Output (GDP)",
+      "group": "prosperity",
+      "unit": "$M / km\u00b2",
+      "source": "wb_2025",
+      "method": "calibrated",
+      "granularity": "National GDP Calibrated by District Industry/Pop",
+      "scale": "log",
+      "stops": [
+        0.5,
+        2.0,
+        6.0,
+        20.0,
+        120.0
+      ],
+      "colors": [
+        "#1d2d3a",
+        "#2b5876",
+        "#3d9970",
+        "#e9c46a",
+        "#f4a261"
+      ]
+    },
+    {
+      "id": "industrial",
+      "label": "Industry & RMG",
+      "group": "prosperity",
+      "unit": "index (0\u2013100)",
+      "source": "bepza_wb",
+      "method": "calibrated",
+      "granularity": "BEPZA Zones + Calibrated Industrial Weight",
+      "stops": [
+        5,
+        18,
+        35,
+        60,
+        90
+      ],
+      "colors": [
+        "#232931",
+        "#393e46",
+        "#d97724",
+        "#f2a33c",
+        "#ffd166"
+      ]
+    },
+    {
+      "id": "remittance",
+      "label": "Remittance Inflow",
+      "group": "prosperity",
+      "unit": "$ / capita",
+      "source": "wb_2025",
+      "method": "calibrated",
+      "granularity": "WB National $33.88B + Migration Belt Split",
+      "stops": [
+        80,
+        150,
+        220,
+        320,
+        460
+      ],
+      "colors": [
+        "#1e2d3d",
+        "#2a6f97",
+        "#52b788",
+        "#e9c46a",
+        "#ffd166"
+      ]
+    },
+    {
+      "id": "unemployment",
+      "label": "Unemployment Rate",
+      "group": "prosperity",
+      "unit": "%",
+      "source": "bbs_lfs",
+      "method": "calibrated",
+      "granularity": "Division LFS 2022\u201324 Anchor + District Split",
+      "stops": [
+        2.0,
+        3.0,
+        3.8,
+        4.8,
+        6.0
+      ],
+      "colors": [
+        "#2a9d8f",
+        "#74b87a",
+        "#e9c46a",
+        "#f4a261",
+        "#e76f51"
+      ]
+    },
+    {
+      "id": "poverty",
+      "label": "Poverty Rate (Upper)",
+      "group": "prosperity",
+      "unit": "%",
+      "source": "hies_2022",
+      "method": "direct",
+      "granularity": "Official Division Record (HIES 2022)",
+      "stops": [
+        14,
+        17,
+        20,
+        24,
+        27
+      ],
+      "colors": [
+        "#2a9d8f",
+        "#8ab17d",
+        "#e9c46a",
+        "#f4a261",
+        "#e76f51"
+      ]
+    },
+    {
+      "id": "extreme_poverty",
+      "label": "Extreme Poverty",
+      "group": "prosperity",
+      "unit": "%",
+      "source": "hies_2022",
+      "method": "direct",
+      "granularity": "Official Division Record (HIES 2022)",
+      "stops": [
+        2.5,
+        5.0,
+        8.0,
+        11.5,
+        14.5
+      ],
+      "colors": [
+        "#264653",
+        "#2a9d8f",
+        "#e9c46a",
+        "#e76f51",
+        "#c1121f"
+      ]
+    },
+    {
+      "id": "literacy",
+      "label": "Literacy Rate (7+)",
+      "group": "knowledge",
+      "unit": "%",
+      "source": "bbs_2022",
+      "method": "direct",
+      "granularity": "District Census Record (BBS 2022)",
+      "stops": [
+        56,
+        64,
+        72,
+        80,
+        88
+      ],
+      "colors": [
+        "#4a2545",
+        "#6b3e6b",
+        "#457b9d",
+        "#52b788",
+        "#d8f3dc"
+      ]
+    },
+    {
+      "id": "internet",
+      "label": "Digital & Internet",
+      "group": "knowledge",
+      "unit": "%",
+      "source": "wb_2025",
+      "method": "calibrated",
+      "granularity": "National WB Baseline + District Proxy",
+      "stops": [
+        48,
+        56,
+        65,
+        76,
+        88
+      ],
+      "colors": [
+        "#1f2438",
+        "#324a78",
+        "#4895ef",
+        "#4cc9f0",
+        "#f8e098"
+      ]
+    },
+    {
+      "id": "housing_pucca",
+      "label": "Brick / Pucca Housing",
+      "group": "life",
+      "unit": "%",
+      "source": "bbs_2022",
+      "method": "calibrated",
+      "granularity": "Census Urban/Income Proxy + City Gradient",
+      "stops": [
+        25,
+        36,
+        48,
+        62,
+        82
+      ],
+      "colors": [
+        "#3c2a21",
+        "#6c584c",
+        "#a98467",
+        "#6fb3b8",
+        "#e9c46a"
+      ]
+    },
+    {
+      "id": "health_access",
+      "label": "Hospital Beds / 10k",
+      "group": "life",
+      "unit": "beds / 10k",
+      "source": "wb_2025",
+      "method": "calibrated",
+      "granularity": "WB National 7.95/10k + Medical Hub Split",
+      "stops": [
+        5,
+        8,
+        11,
+        15,
+        22
+      ],
+      "colors": [
+        "#3d1e2b",
+        "#6b2d4b",
+        "#4ea8de",
+        "#52b788",
+        "#b7e4c7"
+      ]
+    },
+    {
+      "id": "faith_diversity",
+      "label": "Faith Diversity (Minority %)",
+      "group": "faith",
+      "unit": "%",
+      "source": "bbs_2022",
+      "method": "direct",
+      "granularity": "District Census Religion Breakdown",
+      "stops": [
+        2,
+        8,
+        16,
+        30,
+        65
+      ],
+      "colors": [
+        "#1f363d",
+        "#40798c",
+        "#70a9a1",
+        "#e9c46a",
+        "#d97724"
+      ]
+    },
+    {
+      "id": "agriculture",
+      "label": "Agricultural Land",
+      "group": "land",
+      "unit": "%",
+      "source": "es_lc",
+      "method": "direct",
+      "granularity": "Hex Satellite Classification (Sentinel-2 10m)",
+      "stops": [
+        15,
+        35,
+        55,
+        72,
+        85
+      ],
+      "colors": [
+        "#2b2d42",
+        "#6c584c",
+        "#a98467",
+        "#80b918",
+        "#d4e09b"
+      ]
+    },
+    {
+      "id": "forest",
+      "label": "Forest & Mangrove",
+      "group": "land",
+      "unit": "%",
+      "source": "es_lc",
+      "method": "direct",
+      "granularity": "Hex Satellite Classification (Sentinel-2 10m)",
+      "stops": [
+        4,
+        15,
+        35,
+        60,
+        88
+      ],
+      "colors": [
+        "#2a2a24",
+        "#4f6d43",
+        "#386641",
+        "#2d6a4f",
+        "#1b4332"
+      ]
+    },
+    {
+      "id": "elevation",
+      "label": "Elevation (DEM)",
+      "group": "land",
+      "unit": "m",
+      "source": "copernicus_dem",
+      "method": "direct",
+      "granularity": "Hex Elevation Sample (Terrarium / SRTM DEM)",
+      "scale": "log",
+      "stops": [
+        2,
+        8,
+        25,
+        90,
+        450
+      ],
+      "colors": [
+        "#1d4e6b",
+        "#3a7d5c",
+        "#8ab17d",
+        "#c89f65",
+        "#eae2b7"
+      ]
+    },
+    {
+      "id": "flood_exposure",
+      "label": "Flood & Surge Exposure",
+      "group": "hazards",
+      "unit": "index (0\u2013100)",
+      "source": "copernicus_dem",
+      "method": "calibrated",
+      "granularity": "DEM Elevation + River/Coast Distance Model",
+      "stops": [
+        10,
+        30,
+        50,
+        70,
+        90
+      ],
+      "colors": [
+        "#264653",
+        "#457b9d",
+        "#e9c46a",
+        "#f77f00",
+        "#d62828"
+      ]
+    }
+  ]
+}
