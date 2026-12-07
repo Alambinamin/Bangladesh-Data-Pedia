@@ -4,7 +4,7 @@ An interactive, real-data *Civilization*-inspired strategy atlas of **Bangladesh
 
 **Developed By Nurul Alam Reaz**
 
-- **Live Atlas (GitHub Pages):** https://alambinamin.github.io/Bangladesh-Data-Pedia/
+
 - **Full User Guide & Data Glossary:** [GUIDE.md](./GUIDE.md)
 
 ---
