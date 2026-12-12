@@ -11,7 +11,7 @@ assert.match(swBuilt, /"\.\/assets\/index-[^"]+\.css"/, "Expected dist/sw.js to 
 assert.match(swBuilt, /"\.\/data\/rail\.json"/, "Expected dist/sw.js to precache secondary JSON datasets");
 
 const PORT = 4173;
-const URL = `http://127.0.0.1:${PORT}/`;
+const BASE_URL = `http://127.0.0.1:${PORT}/`;
 
 async function waitForServer(url, timeoutMs = 15000) {
   const start = Date.now();
@@ -30,7 +30,7 @@ const srv = spawn(process.platform === "win32" ? "npx.cmd" : "npx", ["vite", "pr
 });
 
 try {
-  await waitForServer(URL);
+  await waitForServer(BASE_URL);
   const { chromium } = await import("playwright");
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
@@ -41,7 +41,7 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("response", (r) => { if (r.status() >= 400) failed.push(`${r.status()} ${r.url()}`); });
 
-  await page.goto(URL, { waitUntil: "networkidle" });
+  await page.goto(BASE_URL, { waitUntil: "networkidle" });
   await page.waitForSelector("#loading", { state: "hidden", timeout: 10000 });
   const credit = await page.locator(".brand-credit").textContent();
   assert.match(credit || "", /Nurul Alam Reaz/);
