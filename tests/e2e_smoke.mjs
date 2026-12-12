@@ -82,12 +82,13 @@ try {
   await page.locator("#btn-layers").click();
 
   // Touchpad 2-finger wheel pans map (x/y shift) without changing zoom scale z
-  await page.waitForTimeout(300);
+  await page.waitForTimeout(350);
   const pBeforePan = new URLSearchParams(new URL(page.url()).hash.slice(1));
   const xBefore = pBeforePan.get("x");
   const zBefore = pBeforePan.get("z");
-  await page.locator("#map").dispatchEvent("wheel", { deltaX: 36, deltaY: 24, deltaMode: 0, ctrlKey: false, clientX: 720, clientY: 450 });
-  await page.waitForTimeout(350);
+  await page.mouse.move(720, 450);
+  await page.mouse.wheel(36, 24);
+  await page.waitForTimeout(450);
   const pAfterPan = new URLSearchParams(new URL(page.url()).hash.slice(1));
   assert.equal(pAfterPan.get("z"), zBefore, "Expected 2-finger touchpad swipe to preserve zoom scale");
   assert.notEqual(pAfterPan.get("x"), xBefore, "Expected 2-finger touchpad swipe to pan camera x");
