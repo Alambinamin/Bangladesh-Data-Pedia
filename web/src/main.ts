@@ -1,5 +1,5 @@
 import { Camera } from "./camera";
-import { prepareWorld } from "./world";
+import { hydrateWorldExtras, prepareWorld } from "./world";
 import * as mapRender from "./render/map";
 import { drawBanners } from "./render/banners";
 import { drawHighlight, drawOverlays } from "./render/overlays";
@@ -14,10 +14,12 @@ import { initSearch } from "./app/search";
 import { createEmitter, createHashState, createModes } from "./app/api";
 import { initShare } from "./app/share";
 import { initHelp } from "./app/help";
-import { createLayersManager } from "./ext/layers";
-import { initAdvisors } from "./ui/advisors";
+import { createLayersManager, type LayerKey } from "./ext/layers";
+import { initAdvisors, type AdvisorsOptions } from "./ui/advisors";
 import { initRuler } from "./ui/ruler";
 import { getLang, setLang, t } from "./i18n";
+import type { PediaOptions } from "./ui/pedia";
+import type { SearchOptions } from "./app/search";
 import type {
   AppBus,
   AppState,
@@ -66,31 +68,52 @@ const PANEL_W = 392;
 const isMobile = () => matchMedia("(max-width: 700px)").matches;
 
 async function main(): Promise<void> {
-  const [world, cities, nation, lenses, sources, resources, statesData, infra, wonders, trade, upazilas, cyclones, roads, rail, military, protectedZones] = await Promise.all([
-    loadJSON<WorldJson>("world"),
-    loadJSON<City[]>("cities"),
-    loadJSON<NationData>("nation"),
-    loadJSON<LensFile>("lenses", true),
-    loadJSON<SourceEntry[]>("sources", true),
-    loadJSON<ResourcesFile>("resources", true),
-    loadJSON<StateDiv[]>("states", true),
-    loadJSON<InfraItem[]>("infrastructure", true),
-    loadJSON<WonderItem[]>("wonders", true),
-    loadJSON<TradeRoute[]>("trade", true),
-    loadJSON<UpazilaMap>("upazilas", true),
-    loadJSON<CycloneTrack[]>("cyclones", true),
-    loadJSON<PolylineItem[]>("roads", true),
-    loadJSON<PolylineItem[]>("rail", true),
-    loadJSON<MilitaryItem[]>("military", true),
-    loadJSON<ProtectedZone[]>("protected", true),
+  // Fire all dataset requests in parallel, but render Frame 1 as soon as the 5 critical core datasets resolve.
+  const worldP = loadJSON<WorldJson>("world");
+  const citiesP = loadJSON<City[]>("cities");
+  const nationP = loadJSON<NationData>("nation");
+  const lensesP = loadJSON<LensFile>("lenses", true);
+  const statesP = loadJSON<StateDiv[]>("states", true);
+
+  const sourcesP = loadJSON<SourceEntry[]>("sources", true);
+  const resourcesP = loadJSON<ResourcesFile>("resources", true);
+  const infraP = loadJSON<InfraItem[]>("infrastructure", true);
+  const wondersP = loadJSON<WonderItem[]>("wonders", true);
+  const tradeP = loadJSON<TradeRoute[]>("trade", true);
+  const upazilasP = loadJSON<UpazilaMap>("upazilas", true);
+  const cyclonesP = loadJSON<CycloneTrack[]>("cyclones", true);
+  const roadsP = loadJSON<PolylineItem[]>("roads", true);
+  const railP = loadJSON<PolylineItem[]>("rail", true);
+  const militaryP = loadJSON<MilitaryItem[]>("military", true);
+  const protectedP = loadJSON<ProtectedZone[]>("protected", true);
+
+  const [world, cities, nation, lenses, statesData] = await Promise.all([
+    worldP, citiesP, nationP, lensesP, statesP,
   ]);
 
   if (!world || !cities || !nation) {
     throw new Error("Missing core world/cities/nation datasets.");
   }
 
+  const sec: {
+    sources: SourceEntry[] | null;
+    resources: ResourcesFile | null;
+    infra: InfraItem[] | null;
+    wonders: WonderItem[] | null;
+    trade: TradeRoute[] | null;
+    upazilas: UpazilaMap | null;
+    cyclones: CycloneTrack[] | null;
+    roads: PolylineItem[] | null;
+    rail: PolylineItem[] | null;
+    military: MilitaryItem[] | null;
+    protectedZones: ProtectedZone[] | null;
+  } = {
+    sources: null, resources: null, infra: null, wonders: null, trade: null,
+    upazilas: null, cyclones: null, roads: null, rail: null, military: null, protectedZones: null,
+  };
+
   const lensFile: LensFile = lenses && Array.isArray(lenses.lenses) ? lenses : { vintage: "", groups: [], lenses: [] };
-  const w = prepareWorld(world, cities, { resources, upazilas });
+  const w = prepareWorld(world, cities);
   const states: StateDiv[] = Array.isArray(statesData) ? statesData : [];
   const lensById = new Map(lensFile.lenses.map((l) => [l.id, l]));
   const cityByName = new Map(cities.map((c) => [c.name.toLowerCase(), c]));
@@ -104,7 +127,7 @@ async function main(): Promise<void> {
     selectedState: null,
     selectedUpazila: null,
     selectedUpazilaName: null,
-    showResources: !!w.resources,
+    showResources: true,
     floodLevelM: 0,
     rulerMode: false,
     ruler: null,
@@ -163,24 +186,26 @@ async function main(): Promise<void> {
   const staticLayers: StaticLayer[] = [];
   const overlays: OverlayLayer[] = [];
 
-  const layersMgr = createLayersManager({
-    infra,
-    wonders,
-    trade,
-    cyclones,
-    roads,
-    rail,
-    military,
-    protectedZones,
+  const layersOpts = {
+    infra: sec.infra,
+    wonders: sec.wonders,
+    trade: sec.trade,
+    cyclones: sec.cyclones,
+    roads: sec.roads,
+    rail: sec.rail,
+    military: sec.military,
+    protectedZones: sec.protectedZones,
     onOpen() {
       lensUi?.closePicker();
       share?.close();
     },
     onChange() {
       invalidateStatic();
+      url?.schedule();
       requestDraw();
     },
-  });
+  };
+  const layersMgr = createLayersManager(layersOpts);
   staticLayers.push(...layersMgr.staticLayers);
 
   function layersSig(): string {
@@ -188,7 +213,7 @@ async function main(): Promise<void> {
   }
 
   function cacheKey(): string {
-    return `${state.lens?.id ?? "terrain"}:${state.censusYear}|${state.showResources ? 1 : 0}|${dpr}|${cam.w}x${cam.h}|${resourceFilterSig(state.resourceFilter)}|${layersSig()}`;
+    return `${state.lens?.id ?? "terrain"}:${state.censusYear}|${state.showResources ? 1 : 0}:${w.resources?.items?.length ?? 0}|${dpr}|${cam.w}x${cam.h}|${resourceFilterSig(state.resourceFilter)}|${layersSig()}`;
   }
 
   function invalidateStatic(): void {
@@ -262,10 +287,35 @@ async function main(): Promise<void> {
     requestDraw();
   }
 
+  function focusPoint(
+    wx: number,
+    wy: number,
+    label?: string,
+    layer?: "resources" | "infra" | "military" | "wonders",
+    minZoom = 2.8,
+  ): void {
+    if (layer === "resources" && !state.showResources) {
+      state.showResources = true;
+      lensUi?.syncResources();
+      invalidateStatic();
+    } else if (layer && layer !== "resources") {
+      layersMgr.showLayer(layer);
+    }
+    state.highlight = { point: { x: wx, y: wy, label } };
+    cam.flyTo(wx, wy, Math.max(cam.scale, minZoom));
+    if (label) showToast(label);
+    url?.schedule();
+    requestDraw();
+  }
+
   // --- UI wiring ---
+  const VALID_TABS = new Set<CityTab>(["overview", "land", "economy", "assets", "compare"]);
   const url = createHashState(cam, state, {
     getExtras: () => ({
       cyclones: layersMgr.isVisible("cyclones"),
+      layers: layersMgr.isDefaultLayers() ? null : layersMgr.getActiveKeys().join(","),
+      tab: getActiveCityTab(),
+      upa: state.selectedUpazilaName,
       lang: getLang(),
     }),
     onApply(p) {
@@ -275,7 +325,12 @@ async function main(): Promise<void> {
       if (yr === 1991 || yr === 2001 || yr === 2011 || yr === 2022) state.censusYear = yr as CensusYear;
       const fl = Number(p.get("fl"));
       if (fl >= 1 && fl <= 10) state.floodLevelM = Math.round(fl);
-      if (p.get("cy") === "1") layersMgr.showLayer("cyclones");
+      if (p.has("ly")) {
+        const rawLy = p.get("ly") || "";
+        layersMgr.setActiveKeys(rawLy ? (rawLy.split(",") as LayerKey[]) : [], false);
+      } else if (p.get("cy") === "1") {
+        layersMgr.showLayer("cyclones");
+      }
       const x = parseFloat(p.get("x") || "");
       const y = parseFloat(p.get("y") || "");
       const z = parseFloat(p.get("z") || "");
@@ -285,10 +340,29 @@ async function main(): Promise<void> {
       const lId = p.get("lens");
       if (lId && lensById.has(lId)) lensUi.selectLens(lensById.get(lId)!);
       if (p.get("res") === "0") { state.showResources = false; lensUi.syncResources(); }
+      const ra = (p.get("ra") || "").split(",").map(Number);
+      const rb = (p.get("rb") || "").split(",").map(Number);
+      if (ra.length === 2 && rb.length === 2 && ra.every(Number.isFinite) && rb.every(Number.isFinite)) {
+        state.ruler = { a: [ra[0], ra[1]], b: [rb[0], rb[1]] };
+        ruler.refresh();
+      }
       const cName = p.get("city");
       const dIdx = p.get("div");
+      const rawTab = p.get("tab") as CityTab | null;
+      const initTab = rawTab && VALID_TABS.has(rawTab) ? rawTab : null;
+      const upaName = p.get("upa");
       if (cName && cityByName.has(cName.toLowerCase())) {
-        selectCity(cityByName.get(cName.toLowerCase())!, false);
+        const cityObj = cityByName.get(cName.toLowerCase())!;
+        let upaSel: { id?: number | null; name: string } | undefined;
+        if (upaName) {
+          const di = w.raw.districtNames?.indexOf(cityObj.name) ?? -1;
+          let hitId: number | null = null;
+          for (const ua of w.upazilaCenters?.values() || []) {
+            if (ua.districtIdx === di && ua.name.toLowerCase() === upaName.toLowerCase()) { hitId = ua.id; break; }
+          }
+          upaSel = { id: hitId, name: upaName };
+        }
+        selectCity(cityObj, false, upaSel, initTab);
       } else if (dIdx != null && states[Number(dIdx)]) {
         selectDivision(Number(dIdx), false);
       }
@@ -349,17 +423,16 @@ async function main(): Promise<void> {
         state.selectedUpazilaName = null;
         selectCity(c, false, null, "assets");
       },
-      onFlyTo: (wx, wy, label) => {
-        cam.flyTo(wx, wy, Math.max(cam.scale, 3.0));
-        if (label) showToast(label);
-        requestDraw();
+      onFlyTo: (wx, wy, label, layer) => {
+        focusPoint(wx, wy, label, layer, 3.0);
       },
-      upazilas: upazilas || {},
+      onTabChange: () => url.schedule(),
+      upazilas: sec.upazilas || {},
       allCities: cities!,
-      resources,
-      infra: infra || [],
-      wonders: wonders || [],
-      military: military || [],
+      resources: sec.resources,
+      infra: sec.infra || [],
+      wonders: sec.wonders || [],
+      military: sec.military || [],
       w,
       censusYear: state.censusYear,
     });
@@ -413,8 +486,10 @@ async function main(): Promise<void> {
     },
     onChange() {
       invalidateStatic();
-      if (state.selectedCity) selectCity(state.selectedCity, false, undefined, getActiveCityTab());
-      else if (state.selectedState != null) selectDivision(state.selectedState, false);
+      if (!document.getElementById("city-panel")!.hidden) {
+        if (state.selectedCity) selectCity(state.selectedCity, false, undefined, getActiveCityTab());
+        else if (state.selectedState != null) selectDivision(state.selectedState, false);
+      }
       url.schedule();
       requestDraw();
     },
@@ -430,7 +505,7 @@ async function main(): Promise<void> {
   });
 
   const ruler = initRuler(w, state, {
-    onChange: () => requestDraw(),
+    onChange: () => { url.schedule(); requestDraw(); },
     showToast,
   });
 
@@ -526,7 +601,8 @@ async function main(): Promise<void> {
     });
   }
 
-  const pedia = initPedia({ nation, lenses: lensFile, sources, resources, states });
+  const pediaOpts: PediaOptions = { nation, lenses: lensFile, sources: sec.sources, resources: sec.resources, states };
+  const pedia = initPedia(pediaOpts);
   const help = initHelp();
   const share = initShare({
     cam,
@@ -543,19 +619,19 @@ async function main(): Promise<void> {
       if (yp) yp.hidden = true;
     },
   });
-  const advisors = initAdvisors({
+  const advisorsOpts: AdvisorsOptions = {
     cities,
     states,
     nation,
-    resources,
-    infra,
-    military,
-    wonders,
-    trade,
-    cyclones,
+    resources: sec.resources,
+    infra: sec.infra,
+    military: sec.military,
+    wonders: sec.wonders,
+    trade: sec.trade,
+    cyclones: sec.cyclones,
     w,
     onOpen() {
-      if (isMobile()) closeCityPanel();
+      if (isMobile()) clearSelection();
       layersMgr.closePop();
       lensUi.closePicker();
       share.close();
@@ -564,10 +640,8 @@ async function main(): Promise<void> {
     },
     onSelectCity: (c) => selectCity(c, true),
     onSelectDivision: (sIdx) => selectDivision(sIdx, true),
-    onFlyTo: (wx, wy, label) => {
-      cam.flyTo(wx, wy, Math.max(cam.scale, 2.8));
-      if (label) showToast(label);
-      requestDraw();
+    onFlyTo: (wx, wy, label, layer) => {
+      focusPoint(wx, wy, label, layer, 2.8);
     },
     onSelectLens: (id) => {
       const l = lensById.get(id);
@@ -575,16 +649,17 @@ async function main(): Promise<void> {
     },
     onShowCyclones: () => { layersMgr.showLayer("cyclones"); url.schedule(); },
     onToast: showToast,
-  });
+  };
+  const advisors = initAdvisors(advisorsOpts);
 
-  const search = initSearch({
+  const searchOpts: SearchOptions = {
     cities,
     states,
-    upazilas,
-    resources,
-    infra,
-    wonders,
-    military,
+    upazilas: sec.upazilas,
+    resources: sec.resources,
+    infra: sec.infra,
+    wonders: sec.wonders,
+    military: sec.military,
     onSelect(res) {
       if (res.type === "city") selectCity(res.item, true);
       else if (res.type === "division") selectDivision(res.item.id, true);
@@ -604,12 +679,11 @@ async function main(): Promise<void> {
         }
       } else if (res.type === "point") {
         clearSelection();
-        cam.flyTo(res.x, res.y, Math.max(cam.scale, 2.8));
-        showToast(res.label);
-        requestDraw();
+        focusPoint(res.x, res.y, res.label, res.layer, 2.8);
       }
     },
-  });
+  };
+  const search = initSearch(searchOpts);
   if (getLang() === "bn") applyLangUi();
 
   // --- Frame Render Loop ---
@@ -711,28 +785,29 @@ async function main(): Promise<void> {
     return null;
   }
 
-  function hitResource(wx: number, wy: number): ResourceItem | null {
+  function hitResource(wx: number, wy: number, extraPx = 0): ResourceItem | null {
+    const extraW = extraPx / cam.scale;
     for (const r of cache.hits.resources || []) {
-      if (Math.hypot(wx - r.x, wy - r.y) <= r.r * 1.4) return r.item;
+      if (Math.hypot(wx - r.x, wy - r.y) <= r.r * 1.4 + extraW) return r.item;
     }
     return null;
   }
 
-  function hitLandmark(wx: number, wy: number): { kind: string; title: string; note: string } | null {
-    const tol = 11 / cam.scale;
+  function hitLandmark(wx: number, wy: number, extraPx = 0): { x: number; y: number; kind: string; title: string; note: string } | null {
+    const tol = (11 + extraPx) / cam.scale;
     if (layersMgr.isVisible("wonders")) {
-      for (const wn of wonders || []) {
-        if (Math.hypot(wx - wn.x, wy - wn.y) <= tol) return { kind: t("tagWonder"), title: `${wn.emoji} ${wn.name}`, note: wn.note };
+      for (const wn of sec.wonders || []) {
+        if (Math.hypot(wx - wn.x, wy - wn.y) <= tol) return { x: wn.x, y: wn.y, kind: t("tagWonder"), title: `${wn.emoji} ${wn.name}`, note: wn.note };
       }
     }
     if (layersMgr.isVisible("infra")) {
-      for (const inf of infra || []) {
-        if (Math.hypot(wx - inf.x, wy - inf.y) <= tol) return { kind: inf.kind.toUpperCase(), title: `${inf.emoji} ${inf.name}`, note: inf.note };
+      for (const inf of sec.infra || []) {
+        if (Math.hypot(wx - inf.x, wy - inf.y) <= tol) return { x: inf.x, y: inf.y, kind: inf.kind.toUpperCase(), title: `${inf.emoji} ${inf.name}`, note: inf.note };
       }
     }
     if (layersMgr.isVisible("military")) {
-      for (const mil of military || []) {
-        if (Math.hypot(wx - mil.x, wy - mil.y) <= tol) return { kind: mil.role, title: `🛡️ ${mil.name}`, note: mil.note };
+      for (const mil of sec.military || []) {
+        if (Math.hypot(wx - mil.x, wy - mil.y) <= tol) return { x: mil.x, y: mil.y, kind: mil.role, title: `🛡️ ${mil.name}`, note: mil.note };
       }
     }
     return null;
@@ -827,26 +902,41 @@ async function main(): Promise<void> {
       } else {
         const bCity = hitBanner(e.clientX, e.clientY);
         if (bCity) {
+          hideTooltip();
           selectCity(bCity, true);
         } else {
           const [wx, wy] = cam.toWorld(e.clientX, e.clientY);
-          const cell = w.grid.cellAt(wx, wy);
-          if (cell >= 0 && w.raw.owner[cell] >= 0) {
-            const di = w.raw.district?.[cell] ?? -1;
-            const ui = w.raw.upazila?.[cell] ?? -1;
-            const selectedUpa = cam.scale >= 1.75 && ui >= 0 ? w.upazilaCenters?.get(ui) || null : null;
-            if (di >= 0) {
-              const dName = w.raw.districtNames?.[di] || "";
-              const distCity = cityByName.get(dName.toLowerCase());
-              if (distCity) {
-                const openAssets: CityTab | null = selectedUpa && state.selectedCity?.id === distCity.id ? "assets" : null;
-                selectCity(distCity, true, selectedUpa, openAssets);
-              } else selectDivision(w.raw.owner[cell], true);
-            } else {
-              selectDivision(w.raw.owner[cell], true);
-            }
+          const touchPad = e.pointerType === "touch" ? 7 : 2;
+          const lm = hitLandmark(wx, wy, touchPad);
+          const res = !lm && state.showResources ? hitResource(wx, wy, touchPad) : null;
+          if (lm) {
+            state.highlight = { point: { x: lm.x, y: lm.y, label: lm.title } };
+            showHtmlTooltip(`<strong>${lm.title}</strong><br><span class="muted">${lm.kind}</span><br>${lm.note}`, e.clientX, e.clientY);
+            requestDraw();
+          } else if (res) {
+            state.highlight = { point: { x: res.x, y: res.y, label: res.name } };
+            showHtmlTooltip(`<strong>${res.name}</strong><br>${res.detail}`, e.clientX, e.clientY);
+            requestDraw();
           } else {
-            clearSelection();
+            hideTooltip();
+            const cell = w.grid.cellAt(wx, wy);
+            if (cell >= 0 && w.raw.owner[cell] >= 0) {
+              const di = w.raw.district?.[cell] ?? -1;
+              const ui = w.raw.upazila?.[cell] ?? -1;
+              const selectedUpa = cam.scale >= 1.75 && ui >= 0 ? w.upazilaCenters?.get(ui) || null : null;
+              if (di >= 0) {
+                const dName = w.raw.districtNames?.[di] || "";
+                const distCity = cityByName.get(dName.toLowerCase());
+                if (distCity) {
+                  const openAssets: CityTab | null = selectedUpa && state.selectedCity?.id === distCity.id ? "assets" : null;
+                  selectCity(distCity, true, selectedUpa, openAssets);
+                } else selectDivision(w.raw.owner[cell], true);
+              } else {
+                selectDivision(w.raw.owner[cell], true);
+              }
+            } else {
+              clearSelection();
+            }
           }
         }
       }
@@ -863,9 +953,41 @@ async function main(): Promise<void> {
     }
   });
 
+  let touchpadPanUntil = 0;
+  function isTouchpadPan(e: WheelEvent): boolean {
+    if (e.ctrlKey || e.metaKey) {
+      touchpadPanUntil = 0;
+      return false;
+    }
+    if (e.deltaMode !== 0) return false;
+    const now = performance.now();
+    if (now < touchpadPanUntil) {
+      touchpadPanUntil = now + 360;
+      return true;
+    }
+    const wd = e as WheelEvent & { wheelDeltaY?: number; wheelDeltaX?: number };
+    const hasHoriz = Math.abs(e.deltaX) > 0 || (typeof wd.wheelDeltaX === "number" && wd.wheelDeltaX !== 0);
+    const subNotch = typeof wd.wheelDeltaY === "number" && wd.wheelDeltaY !== 0 && Math.abs(wd.wheelDeltaY) % 120 !== 0;
+    const smallPx = Math.abs(e.deltaY) > 0 && Math.abs(e.deltaY) < 60;
+    if (hasHoriz || subNotch || smallPx) {
+      touchpadPanUntil = now + 360;
+      return true;
+    }
+    return false;
+  }
+
   canvas.addEventListener("wheel", (e) => {
     e.preventDefault();
-    triggerWheelZoom(e.deltaY, e.deltaMode, e.clientX, e.clientY);
+    if (isTouchpadPan(e)) {
+      wheelSettling = false;
+      window.clearTimeout(wheelTimer);
+      cam.panBy(-e.deltaX, -e.deltaY);
+      hideTooltip();
+      requestDraw();
+      return;
+    }
+    const isPinch = (e.ctrlKey || e.metaKey) && e.deltaMode === 0 && Math.abs(e.deltaY) < 60;
+    triggerWheelZoom(isPinch ? e.deltaY * 4.5 : e.deltaY, e.deltaMode, e.clientX, e.clientY);
   }, { passive: false });
 
   // --- Keyboard Shortcuts ---
@@ -887,6 +1009,7 @@ async function main(): Promise<void> {
       lensUi.closePicker();
       layersMgr.closePop();
       share.close();
+      hideTooltip();
       ruler.clear(true);
       if (state.floodLevelM > 0) {
         state.floodLevelM = 0;
@@ -921,22 +1044,52 @@ async function main(): Promise<void> {
     }
   });
 
-  // Boot! Keep the "Bangladesh Data-Pedia" splash briefly visible then fade smoothly.
+  // Stage 1 Boot: render interactive map immediately, fade splash without artificial delay, then hydrate Stage 2 datasets.
   resize();
   if (!url.applyFromHash()) {
     resetHome(false);
   }
   requestDraw();
   const loadEl = document.getElementById("loading")!;
-  window.setTimeout(() => {
-    loadEl.style.transition = "opacity 0.25s ease";
+  requestAnimationFrame(() => {
+    loadEl.style.transition = "opacity 0.2s ease";
     loadEl.style.opacity = "0";
-    window.setTimeout(() => { loadEl.hidden = true; }, 260);
-  }, 380);
+    window.setTimeout(() => { loadEl.hidden = true; }, 210);
+  });
 
-  // Register Offline PWA Service Worker (gracefully ignored in unsupported/file:// contexts)
+  void Promise.all([
+    sourcesP, resourcesP, infraP, wondersP, tradeP, upazilasP, cyclonesP, roadsP, railP, militaryP, protectedP,
+  ]).then(([sources, resources, infra, wonders, trade, upazilas, cyclones, roads, rail, military, protectedZones]) => {
+    Object.assign(sec, { sources, resources, infra, wonders, trade, upazilas, cyclones, roads, rail, military, protectedZones });
+    Object.assign(layersOpts, { infra, wonders, trade, cyclones, roads, rail, military, protectedZones });
+    Object.assign(pediaOpts, { sources, resources });
+    Object.assign(advisorsOpts, { resources, infra, military, wonders, trade, cyclones });
+    Object.assign(searchOpts, { upazilas, resources, infra, wonders, military });
+
+    hydrateWorldExtras(w, { resources, upazilas });
+    layersMgr.prepData();
+    search.refresh();
+    advisors.refresh();
+    if (pedia.isOpen()) pedia.refresh();
+    if (state.selectedCity) {
+      selectCity(
+        state.selectedCity,
+        false,
+        state.selectedUpazilaName ? { id: state.selectedUpazila, name: state.selectedUpazilaName } : undefined,
+        getActiveCityTab(),
+      );
+    }
+    invalidateStatic();
+    requestDraw();
+  });
+
+  // Register Offline PWA Service Worker only in production builds; clear stale SW caches during `vite dev`.
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    navigator.serviceWorker.register("./sw.js").catch(() => { /* ignore */ });
+    if (import.meta.env.PROD) {
+      navigator.serviceWorker.register("./sw.js").catch(() => { /* ignore */ });
+    } else {
+      navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => { /* ignore */ });
+    }
   }
 }
 

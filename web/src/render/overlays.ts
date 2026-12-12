@@ -19,6 +19,21 @@ export function drawHighlight(
       ctx.stroke();
     }
   }
+  if (hl.point) {
+    const { x, y } = hl.point;
+    ctx.save();
+    ctx.strokeStyle = "rgba(248, 224, 152, 0.38)";
+    ctx.lineWidth = 5 / s;
+    ctx.beginPath();
+    ctx.arc(x, y, 14 / s, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = hl.color || "#f8e098";
+    ctx.lineWidth = 2 / s;
+    ctx.beginPath();
+    ctx.arc(x, y, 11.5 / s, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
 }
 
 export function drawOverlays(

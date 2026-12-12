@@ -14,7 +14,10 @@ import type {
   WonderItem,
 } from "../types";
 
-type LayerKey = "roads" | "rail" | "infra" | "military" | "wonders" | "trade" | "cyclones";
+export type LayerKey = "roads" | "rail" | "infra" | "military" | "wonders" | "trade" | "cyclones";
+
+export const DEFAULT_LAYERS: readonly LayerKey[] = ["infra", "wonders"];
+const ALL_LAYER_KEYS: readonly LayerKey[] = ["roads", "rail", "infra", "military", "wonders", "trade", "cyclones"];
 
 function prepBounds(lines: PolylineItem[] | null | undefined): void {
   if (!lines) return;
@@ -73,34 +76,67 @@ export interface LayersManagerOptions {
 export interface LayersManager {
   staticLayers: StaticLayer[];
   refresh: () => void;
+  prepData: () => void;
   hitLine: (wx: number, wy: number, s: number) => { kind: string; title: string; note: string } | null;
   isVisible: (id: LayerKey) => boolean;
   showLayer: (id: LayerKey) => void;
+  getActiveKeys: () => LayerKey[];
+  setActiveKeys: (keys: readonly LayerKey[], notify?: boolean) => void;
+  isDefaultLayers: () => boolean;
   toggleAll: () => boolean;
   closePop: () => void;
 }
 
-export function createLayersManager({
-  infra, wonders, trade, cyclones, roads, rail, military, protectedZones, onChange, onOpen,
-}: LayersManagerOptions): LayersManager {
-  prepBounds(roads);
-  prepBounds(rail);
+export function createLayersManager(opts: LayersManagerOptions): LayersManager {
+  const { onChange, onOpen } = opts;
+  function prepData(): void {
+    prepBounds(opts.roads);
+    prepBounds(opts.rail);
+  }
+  prepData();
   const btn = document.getElementById("btn-layers")!;
   const pop = document.getElementById("layers-pop")!;
 
   const toggles: Record<LayerKey, boolean> = {
-    roads: true,
-    rail: true,
+    roads: false,
+    rail: false,
     infra: true,
-    military: true,
+    military: false,
     wonders: true,
-    trade: true,
+    trade: false,
     cyclones: false,
   };
 
+  const PRESETS: Record<string, readonly LayerKey[]> = {
+    clean: DEFAULT_LAYERS,
+    transport: ["roads", "rail", "infra", "trade"],
+    climate: ["cyclones", "infra"],
+    all: ALL_LAYER_KEYS,
+  };
+
+  function matchesSet(keys: readonly LayerKey[]): boolean {
+    const set = new Set(keys);
+    return ALL_LAYER_KEYS.every((k) => toggles[k] === set.has(k));
+  }
+
+  function applyKeys(keys: readonly LayerKey[], notify = true): void {
+    const set = new Set(keys);
+    for (const k of ALL_LAYER_KEYS) toggles[k] = set.has(k);
+    renderPop();
+    if (notify) onChange();
+  }
+
   function renderPop(): void {
+    const pBtn = (id: string, lbl: string) =>
+      `<button type="button" class="layer-preset${matchesSet(PRESETS[id]) ? " active" : ""}" data-preset="${id}">${lbl}</button>`;
     pop.innerHTML = `
       <div style="font-family:var(--serif);color:var(--gold-bright);font-weight:700;margin-bottom:6px;">${t("strategicLayers")}</div>
+      <div class="layer-presets" role="group" aria-label="Layer presets">
+        ${pBtn("clean", t("presetClean"))}
+        ${pBtn("transport", t("presetTransport"))}
+        ${pBtn("climate", t("presetClimate"))}
+        ${pBtn("all", t("presetAll"))}
+      </div>
       <div class="layer-row"><label><input type="checkbox" data-k="roads" ${toggles.roads ? "checked" : ""}> ${t("layerRoads")}</label></div>
       <div class="layer-row"><label><input type="checkbox" data-k="rail" ${toggles.rail ? "checked" : ""}> ${t("layerRail")}</label></div>
       <div class="layer-row"><label><input type="checkbox" data-k="infra" ${toggles.infra ? "checked" : ""}> ${t("layerInfra")}</label></div>
@@ -109,11 +145,18 @@ export function createLayersManager({
       <div class="layer-row"><label><input type="checkbox" data-k="trade" ${toggles.trade ? "checked" : ""}> ${t("layerTrade")}</label></div>
       <div class="layer-row"><label><input type="checkbox" data-k="cyclones" ${toggles.cyclones ? "checked" : ""}> ${t("layerCyclones")}</label></div>
     `;
+    pop.querySelectorAll<HTMLButtonElement>("[data-preset]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const p = b.dataset.preset;
+        if (p && PRESETS[p]) applyKeys(PRESETS[p], true);
+      });
+    });
     pop.querySelectorAll<HTMLInputElement>("input[type=checkbox]").forEach((cb) => {
       cb.addEventListener("change", () => {
         const k = cb.dataset.k as LayerKey | undefined;
         if (k && k in toggles) {
           toggles[k] = cb.checked;
+          renderPop();
           onChange();
         }
       });
@@ -171,8 +214,9 @@ export function createLayersManager({
       id: "roads",
       z: 52,
       visible: () => toggles.roads,
-      sig: () => (toggles.roads ? "1" : "0"),
+      sig: () => `${toggles.roads ? 1 : 0}:${opts.roads?.length ?? 0}`,
       draw(ctx, vp) {
+        const roads = opts.roads;
         if (!roads?.length || vp.s < 0.72) return;
         const s = vp.s;
         ctx.save();
@@ -191,8 +235,9 @@ export function createLayersManager({
       id: "rail",
       z: 54,
       visible: () => toggles.rail,
-      sig: () => (toggles.rail ? "1" : "0"),
+      sig: () => `${toggles.rail ? 1 : 0}:${opts.rail?.length ?? 0}`,
       draw(ctx, vp) {
+        const rail = opts.rail;
         if (!rail?.length || vp.s < 0.85) return;
         const s = vp.s;
         ctx.save();
@@ -210,8 +255,9 @@ export function createLayersManager({
       id: "zones",
       z: 58,
       visible: () => toggles.wonders || toggles.military,
-      sig: () => `${toggles.wonders ? 1 : 0}:${toggles.military ? 1 : 0}`,
+      sig: () => `${toggles.wonders ? 1 : 0}:${toggles.military ? 1 : 0}:${opts.protectedZones?.length ?? 0}`,
       draw(ctx, vp) {
+        const protectedZones = opts.protectedZones;
         if (!protectedZones?.length) return;
         for (const z of protectedZones) {
           if (z.x + z.r < vp.x0 || z.x - z.r > vp.x1 || z.y + z.r < vp.y0 || z.y - z.r > vp.y1) continue;
@@ -227,8 +273,9 @@ export function createLayersManager({
       id: "infra",
       z: 64,
       visible: () => toggles.infra,
-      sig: () => (toggles.infra ? "1" : "0"),
+      sig: () => `${toggles.infra ? 1 : 0}:${opts.infra?.length ?? 0}`,
       draw(ctx, vp) {
+        const infra = opts.infra;
         if (!infra?.length) return;
         const s = vp.s;
         const rWorld = (s >= 1.5 ? 8.5 : 6.5) / s;
@@ -252,8 +299,9 @@ export function createLayersManager({
       id: "military",
       z: 74,
       visible: () => toggles.military,
-      sig: () => (toggles.military ? "1" : "0"),
+      sig: () => `${toggles.military ? 1 : 0}:${opts.military?.length ?? 0}`,
       draw(ctx, vp) {
+        const military = opts.military;
         if (!military?.length || vp.s < 0.75) return;
         const s = vp.s;
         const rWorld = (s >= 1.5 ? 8.5 : 6.5) / s;
@@ -280,8 +328,9 @@ export function createLayersManager({
       id: "wonders",
       z: 78,
       visible: () => toggles.wonders,
-      sig: () => (toggles.wonders ? "1" : "0"),
+      sig: () => `${toggles.wonders ? 1 : 0}:${opts.wonders?.length ?? 0}`,
       draw(ctx, vp) {
+        const wonders = opts.wonders;
         if (!wonders?.length) return;
         const s = vp.s;
         const rWorld = (s >= 1.5 ? 9.5 : 7.5) / s;
@@ -302,8 +351,9 @@ export function createLayersManager({
       id: "trade",
       z: 84,
       visible: () => toggles.trade,
-      sig: () => (toggles.trade ? "1" : "0"),
+      sig: () => `${toggles.trade ? 1 : 0}:${opts.trade?.length ?? 0}`,
       draw(ctx, vp) {
+        const trade = opts.trade;
         if (!trade?.length) return;
         const s = vp.s;
         ctx.save();
@@ -325,8 +375,9 @@ export function createLayersManager({
       id: "cyclones",
       z: 88,
       visible: () => toggles.cyclones,
-      sig: () => (toggles.cyclones ? "1" : "0"),
+      sig: () => `${toggles.cyclones ? 1 : 0}:${opts.cyclones?.length ?? 0}`,
       draw(ctx, vp) {
+        const cyclones = opts.cyclones;
         if (!cyclones?.length) return;
         const s = vp.s;
         ctx.save();
@@ -361,6 +412,7 @@ export function createLayersManager({
   ];
 
   function hitLine(wx: number, wy: number, s: number): { kind: string; title: string; note: string } | null {
+    const { trade, rail, roads } = opts;
     const tol = 7 / s;
     if (toggles.trade && trade?.length) {
       for (const tr of trade) {
@@ -399,6 +451,7 @@ export function createLayersManager({
   return {
     staticLayers,
     refresh: renderPop,
+    prepData,
     hitLine,
     isVisible(id: LayerKey) {
       return !!toggles[id];
@@ -409,6 +462,15 @@ export function createLayersManager({
         renderPop();
         onChange();
       }
+    },
+    getActiveKeys() {
+      return ALL_LAYER_KEYS.filter((k) => toggles[k]);
+    },
+    setActiveKeys(keys: readonly LayerKey[], notify = true) {
+      applyKeys(keys.filter((k): k is LayerKey => ALL_LAYER_KEYS.includes(k)), notify);
+    },
+    isDefaultLayers() {
+      return matchesSet(DEFAULT_LAYERS);
     },
     toggleAll() {
       const next = !(toggles.roads || toggles.rail || toggles.infra || toggles.military || toggles.wonders || toggles.trade);

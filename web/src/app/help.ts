@@ -11,8 +11,8 @@ export function initHelp() {
       <button class="close icon-btn" data-close aria-label="Close help">✕</button>
       <h2 id="help-title" style="font-family:var(--serif);color:var(--gold-bright);margin-top:0;">${t("helpTitle")}</h2>
       <div class="help-grid">
-        <div><kbd>Drag</kbd></div><div>${t("helpDrag")}</div>
-        <div><kbd>Scroll</kbd> / <kbd>+ -</kbd></div><div>${t("helpZoom")}</div>
+        <div><kbd>Drag</kbd> / <kbd>2-Finger</kbd></div><div>${t("helpDrag")}</div>
+        <div><kbd>Pinch</kbd> / <kbd>Wheel</kbd> / <kbd>+ -</kbd></div><div>${t("helpZoom")}</div>
         <div><kbd>Click</kbd></div><div>${t("helpClick")}</div>
         <div><kbd>/</kbd> or <kbd>Ctrl+K</kbd></div><div>${t("helpSearch")}</div>
         <div><kbd>A</kbd></div><div>${t("helpAdvisors")}</div>

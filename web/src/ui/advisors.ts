@@ -61,22 +61,24 @@ export interface AdvisorsOptions {
   w: PreparedWorld;
   onSelectCity?: (c: City) => void;
   onSelectDivision?: (sIdx: number) => void;
-  onFlyTo?: (wx: number, wy: number, label?: string) => void;
+  onFlyTo?: (wx: number, wy: number, label?: string, layer?: "resources" | "infra" | "military" | "wonders") => void;
   onSelectLens?: (id: string) => void;
   onShowCyclones?: () => void;
   onOpen?: () => void;
   onToast?: (msg: string) => void;
 }
 
-export function initAdvisors({
-  cities, states, nation, resources, infra, military, wonders, trade, cyclones, w,
-  onSelectCity, onSelectDivision, onFlyTo, onSelectLens, onShowCyclones, onOpen, onToast,
-}: AdvisorsOptions) {
+export function initAdvisors(opts: AdvisorsOptions) {
+  const {
+    cities, states, nation, w,
+    onSelectCity, onSelectDivision, onFlyTo, onSelectLens, onShowCyclones, onOpen, onToast,
+  } = opts;
   const panel = document.getElementById("advisor-panel")!;
   const btn = document.getElementById("btn-advisors")!;
   let activeId: MinisterId = "power";
 
   function renderPower(): string {
+    const resources = opts.resources;
     const items = resources?.items || [];
     const byType = new Map<string, { count: number; mw: number }>();
     let totalMw = 0;
@@ -163,7 +165,7 @@ export function initAdvisors({
         </svg>
       </div>` : ""}
       <div class="section-h">${t("divUnempTitle")}</div>
-      ${divs.map((s) => barRow(locName(s), `${((s.unemployed || 0) / 1000).toFixed(0)}k · ${s.informalMillions ?? "—"}M`, `${s.unemploymentRate ?? 0}%`, ((s.unemploymentRate || 0) / 6.0) * 100, "#f4a261", `data-fly-x="${cities.find((c) => c.name === s.capital)?.x ?? 250}" data-fly-y="${cities.find((c) => c.name === s.capital)?.y ?? 350}" data-fly-label="${locName(s)} (${s.unemploymentRate}%)"`)).join("")}
+      ${divs.map((s) => barRow(locName(s), `${((s.unemployed || 0) / 1000).toFixed(0)}k · ${s.informalMillions ?? "—"}M`, `${s.unemploymentRate ?? 0}%`, ((s.unemploymentRate || 0) / 6.0) * 100, "#f4a261", `data-div="${s.id}"`)).join("")}
       <div class="section-h">${t("highestDistUnemp")}</div>
       ${topD.map((c) => barRow(locName(c), `${locDiv(c)} · ${(c.unemployed || 0).toLocaleString()}`, `${c.unemploymentRate ?? 0}%`, ((c.unemploymentRate || 0) / 6.0) * 100, "#e76f51", `data-city="${c.id}"`)).join("")}
     `;
@@ -200,7 +202,7 @@ export function initAdvisors({
 
   function renderScience(): string {
     const byLit = [...cities].sort((a, b) => b.literacy - a.literacy);
-    const campuses = (infra || []).filter((x) => x.kind === "campus");
+    const campuses = (opts.infra || []).filter((x) => x.kind === "campus");
     return `
       <div class="adv-hero">
         <div class="stat-box"><div class="stat-k">${t("internetUsers")}</div><div class="stat-v">${nation.internetPct ?? 53.4}%</div></div>
@@ -247,7 +249,7 @@ export function initAdvisors({
   }
 
   function renderMilitary(): string {
-    const forts = military || [];
+    const forts = opts.military || [];
     return `
       <div class="adv-hero">
         <div class="stat-box"><div class="stat-k">${t("garrisonsBases")}</div><div class="stat-v">${forts.length} ${t("installationsWord")}</div></div>
@@ -259,6 +261,8 @@ export function initAdvisors({
   }
 
   function renderCommerce(): string {
+    const infra = opts.infra;
+    const trade = opts.trade;
     const seaports = (infra || []).filter((x) => x.kind === "seaport");
     const landports = (infra || []).filter((x) => x.kind === "landport");
     const epzs = (infra || []).filter((x) => x.kind === "epz");
@@ -277,6 +281,7 @@ export function initAdvisors({
   }
 
   function renderCulture(): string {
+    const wonders = opts.wonders;
     const divRel = [...cities].sort((a, b) => (b.religion?.minorityPct || 0) - (a.religion?.minorityPct || 0)).slice(0, 8);
     return `
       <div class="adv-hero">
@@ -291,6 +296,7 @@ export function initAdvisors({
   }
 
   function renderHazards(): string {
+    const cyclones = opts.cyclones;
     const dRisks = cities.map((c) => {
       const ds = w.districtStats?.get(c.name);
       return { c, flood: ds?.meanFlood ?? 0, elev: ds?.meanElev ?? 0 };
@@ -357,9 +363,22 @@ export function initAdvisors({
         if (target) onSelectCity?.(target);
       });
     });
+    panel.querySelectorAll<HTMLElement>("[data-div]").forEach((row) => {
+      row.addEventListener("click", () => {
+        const dId = Number(row.dataset.div);
+        if (Number.isFinite(dId)) onSelectDivision?.(dId);
+      });
+    });
+    const layerForAdv: Partial<Record<MinisterId, "resources" | "infra" | "military" | "wonders">> = {
+      power: "resources",
+      science: "infra",
+      military: "military",
+      commerce: "infra",
+      culture: "wonders",
+    };
     panel.querySelectorAll<HTMLElement>("[data-fly-x]").forEach((row) => {
       row.addEventListener("click", () => {
-        onFlyTo?.(Number(row.dataset.flyX), Number(row.dataset.flyY), row.dataset.flyLabel);
+        onFlyTo?.(Number(row.dataset.flyX), Number(row.dataset.flyY), row.dataset.flyLabel, layerForAdv[activeId]);
       });
     });
     panel.querySelectorAll<HTMLElement>("[data-cyclone-x]").forEach((row) => {

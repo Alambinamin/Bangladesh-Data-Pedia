@@ -2,7 +2,8 @@
 import { Camera } from "../camera";
 import { drawStatic, drawOverlay, OCEAN_BG } from "./map";
 import { drawBanners } from "./banners";
-import { locName } from "../i18n";
+import { getFloodOverlayData } from "../world";
+import { locName, t } from "../i18n";
 import type { AppState, CameraView, PreparedWorld, StaticLayer, Viewport } from "../types";
 
 export function renderSnapshotDataUrl(
@@ -49,6 +50,73 @@ export function renderSnapshotDataUrl(
   ctx.setTransform(1, 0, 0, 1, 0, HEADER_H);
   drawBanners(ctx, snapCam, w, state);
   ctx.restore();
+
+  // Render active data-lens color legend and/or Flood Simulator impact card onto the exported PNG
+  const l = state.lens;
+  const flImpact = state.floodLevelM > 0 ? getFloodOverlayData(w, state.floodLevelM) : null;
+  if (l || flImpact) {
+    const cardX = 22;
+    const cardW = flImpact && l ? 520 : flImpact ? 360 : 310;
+    const cardH = flImpact && l ? 88 : 66;
+    const cardY = H - FOOTER_H - cardH - 16;
+
+    ctx.save();
+    ctx.fillStyle = "rgba(12, 20, 30, 0.93)";
+    ctx.strokeStyle = "rgba(201, 164, 92, 0.7)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(cardX, cardY, cardW, cardH, 6);
+    ctx.fill();
+    ctx.stroke();
+
+    let curY = cardY + 18;
+    if (l) {
+      ctx.font = "700 13px -apple-system, 'Segoe UI', system-ui, sans-serif";
+      ctx.fillStyle = "#ecd08e";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      const title = `${lensLabel || l.label}${l.id === "density" ? ` (${state.censusYear})` : ""} · ${l.unit}`;
+      ctx.fillText(title, cardX + 14, curY);
+
+      const barX = cardX + 14;
+      const barY = curY + 12;
+      const barW = cardW - 28;
+      const barH = 11;
+      const grad = ctx.createLinearGradient(barX, 0, barX + barW, 0);
+      const cols = l.colors;
+      cols.forEach((col, idx) => grad.addColorStop(cols.length > 1 ? idx / (cols.length - 1) : 0, col));
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.roundRect(barX, barY, barW, barH, 3);
+      ctx.fill();
+      ctx.stroke();
+
+      const first = l.stops[0];
+      const mid = l.stops[Math.floor(l.stops.length / 2)];
+      const last = l.stops[l.stops.length - 1];
+      ctx.font = "600 11px -apple-system, 'Segoe UI', system-ui, sans-serif";
+      ctx.fillStyle = "#b9ab88";
+      ctx.textAlign = "left";
+      ctx.fillText(String(first), barX, barY + barH + 10);
+      ctx.textAlign = "center";
+      ctx.fillText(String(mid), barX + barW / 2, barY + barH + 10);
+      ctx.textAlign = "right";
+      ctx.fillText(`${last}+`, barX + barW, barY + barH + 10);
+      curY = barY + barH + 26;
+    }
+
+    if (flImpact) {
+      ctx.font = "700 12.5px -apple-system, 'Segoe UI', system-ui, sans-serif";
+      ctx.fillStyle = "#90e0ef";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      const flTxt = `🌊 ${t("floodSimLabel")} +${state.floodLevelM}m: ${flImpact.landPct.toFixed(1)}% ${t("floodLand")} · ~${flImpact.popM.toFixed(1)}M ${t("floodPop")} · ${flImpact.cropPct.toFixed(0)}% ${t("floodCrop")}`;
+      ctx.fillText(flTxt, cardX + 14, l ? curY : cardY + cardH / 2);
+    }
+    ctx.restore();
+  }
 
   ctx.fillStyle = "rgba(11, 18, 27, 0.96)";
   ctx.fillRect(0, 0, W, HEADER_H);

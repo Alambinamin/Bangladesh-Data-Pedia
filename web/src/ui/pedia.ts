@@ -15,7 +15,8 @@ export interface PediaOptions {
   states: StateDiv[];
 }
 
-export function initPedia({ nation, lenses, sources, resources, states }: PediaOptions) {
+export function initPedia(opts: PediaOptions) {
+  const { nation, lenses, states } = opts;
   const modal = document.getElementById("pedia")!;
   const nav = document.getElementById("pedia-nav")!;
   const body = document.getElementById("pedia-body")!;
@@ -23,6 +24,7 @@ export function initPedia({ nation, lenses, sources, resources, states }: PediaO
   let activeId = "overview";
 
   function buildPages(): { id: string; title: string; html: string }[] {
+    const { sources, resources } = opts;
     return [
       {
         id: "overview",

@@ -23,9 +23,17 @@ export function createEmitter(): {
   };
 }
 
+export interface HashStateExtras {
+  cyclones?: boolean;
+  layers?: string | null;
+  tab?: string | null;
+  upa?: string | null;
+  lang?: Lang;
+}
+
 export interface HashStateOptions {
   onApply?: (params: URLSearchParams) => void;
-  getExtras?: () => { cyclones?: boolean; lang?: Lang };
+  getExtras?: () => HashStateExtras;
 }
 
 export function createHashState(cam: CameraView, state: AppState, { onApply, getExtras }: HashStateOptions = {}) {
@@ -40,10 +48,20 @@ export function createHashState(cam: CameraView, state: AppState, { onApply, get
     if (state.censusYear && state.censusYear !== 2022) p.set("yr", String(state.censusYear));
     if (state.floodLevelM > 0) p.set("fl", String(state.floodLevelM));
     if (!state.showResources) p.set("res", "0");
-    if (state.selectedCity) p.set("city", state.selectedCity.name);
-    else if (state.selectedState != null) p.set("div", String(state.selectedState));
+    if (state.selectedCity) {
+      p.set("city", state.selectedCity.name);
+      if (state.selectedUpazilaName) p.set("upa", state.selectedUpazilaName);
+    } else if (state.selectedState != null) {
+      p.set("div", String(state.selectedState));
+    }
+    if (state.ruler?.a && state.ruler?.b) {
+      p.set("ra", `${state.ruler.a[0].toFixed(1)},${state.ruler.a[1].toFixed(1)}`);
+      p.set("rb", `${state.ruler.b[0].toFixed(1)},${state.ruler.b[1].toFixed(1)}`);
+    }
     const ex = getExtras?.() || {};
-    if (ex.cyclones) p.set("cy", "1");
+    if (ex.tab && ex.tab !== "overview" && state.selectedCity) p.set("tab", ex.tab);
+    if (ex.layers != null) p.set("ly", ex.layers);
+    else if (ex.cyclones) p.set("cy", "1");
     if (ex.lang === "bn") p.set("lang", "bn");
     return "#" + p.toString();
   }

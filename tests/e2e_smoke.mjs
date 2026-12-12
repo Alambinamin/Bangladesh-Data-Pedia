@@ -1,6 +1,14 @@
 // Headless Playwright E2E smoke test for built BD-Pedia dist/ (used in GitHub Actions CI).
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
+
+// Verify build-stamped Service Worker precaches hashed Vite bundles and all 16 JSON datasets
+const swBuilt = readFileSync(new URL("../dist/sw.js", import.meta.url), "utf-8");
+assert.doesNotMatch(swBuilt, /bd-pedia-v0\.4\.0/, "Expected dist/sw.js CACHE_NAME to be build-stamped");
+assert.match(swBuilt, /"\.\/assets\/index-[^"]+\.js"/, "Expected dist/sw.js to precache hashed JS bundle");
+assert.match(swBuilt, /"\.\/assets\/index-[^"]+\.css"/, "Expected dist/sw.js to precache hashed CSS bundle");
+assert.match(swBuilt, /"\.\/data\/rail\.json"/, "Expected dist/sw.js to precache secondary JSON datasets");
 
 const PORT = 4173;
 const URL = `http://127.0.0.1:${PORT}/`;
@@ -61,6 +69,28 @@ try {
   await page.locator('[data-adv="explorer"]').click();
   assert.match((await page.locator(".exp-corr-pill").textContent()) || "", /r =/);
   assert.equal((await page.locator("#exp-csv").textContent())?.trim(), "↓ CSV");
+
+  // Search legacy English spelling alias ("Chittagong" -> "Chattogram")
+  await page.locator("#search-input").fill("Chittagong");
+  await page.waitForSelector("#search-results .search-item", { state: "visible" });
+  assert.match((await page.locator("#search-results .search-item").first().textContent()) || "", /Chattogram/);
+  await page.locator("#search-input").press("Escape");
+
+  // Layer presets ("Clean" active by default)
+  await page.locator("#btn-layers").click();
+  assert.ok(await page.locator('.layer-preset[data-preset="clean"].active').isVisible());
+  await page.locator("#btn-layers").click();
+
+  // Touchpad 2-finger wheel pans map (x/y shift) without changing zoom scale z
+  await page.waitForTimeout(300);
+  const pBeforePan = new URLSearchParams(new URL(page.url()).hash.slice(1));
+  const xBefore = pBeforePan.get("x");
+  const zBefore = pBeforePan.get("z");
+  await page.locator("#map").dispatchEvent("wheel", { deltaX: 36, deltaY: 24, deltaMode: 0, ctrlKey: false, clientX: 720, clientY: 450 });
+  await page.waitForTimeout(350);
+  const pAfterPan = new URLSearchParams(new URL(page.url()).hash.slice(1));
+  assert.equal(pAfterPan.get("z"), zBefore, "Expected 2-finger touchpad swipe to preserve zoom scale");
+  assert.notEqual(pAfterPan.get("x"), xBefore, "Expected 2-finger touchpad swipe to pan camera x");
 
   // Bangla toggle
   await page.locator("#btn-lang").click();

@@ -448,7 +448,7 @@ export interface AppState {
   floodLevelM: number;
   rulerMode: boolean;
   ruler: RulerState | null;
-  highlight: { cities?: City[]; color?: string } | null;
+  highlight: { cities?: City[]; point?: { x: number; y: number; label?: string }; color?: string } | null;
   resourceFilter: { types?: Set<string> } | null;
   bannerBounds: BannerBounds | null;
 }

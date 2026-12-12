@@ -91,7 +91,8 @@ export interface CityPanelOptions {
   onClearUpazila?: () => void;
   selectedUpazilaName?: string | null;
   selectedUpazilaId?: number | null;
-  onFlyTo?: (wx: number, wy: number, label?: string) => void;
+  onFlyTo?: (wx: number, wy: number, label?: string, layer?: "resources" | "infra" | "military" | "wonders") => void;
+  onTabChange?: (tab: CityTab) => void;
   upazilas?: UpazilaMap;
   allCities?: City[];
   resources?: ResourcesFile | null;
@@ -111,6 +112,7 @@ export function openCityPanel(c: City, nation: NationData, opts: CityPanelOption
     selectedUpazilaName = null,
     selectedUpazilaId = null,
     onFlyTo,
+    onTabChange,
     upazilas = {},
     allCities = [],
     resources = null,
@@ -145,23 +147,23 @@ export function openCityPanel(c: City, nation: NationData, opts: CityPanelOption
   }
 
   function nearbyAssets() {
-    const near: { kind: string; icon: string; name: string; sub: string; x: number; y: number; d: number }[] = [];
+    const near: { kind: string; layer: "resources" | "infra" | "military" | "wonders"; icon: string; name: string; sub: string; x: number; y: number; d: number }[] = [];
     const distKm = (x: number, y: number) => Math.hypot(x - c.x, y - c.y);
     for (const it of resources?.items || []) {
       const d = distKm(it.x, it.y);
-      if (d <= 36) near.push({ kind: it.type.replace("_", " "), icon: it.type.includes("nuclear") ? "nuclear" : it.type.includes("solar") ? "solar" : it.type.includes("hydro") ? "hydro" : it.type.includes("coal") ? "coal" : "gas", name: it.name, sub: it.capacityMw ? `${it.capacityMw} MW` : `${Math.round(d)} km`, x: it.x, y: it.y, d });
+      if (d <= 36) near.push({ kind: it.type.replace("_", " "), layer: "resources", icon: it.type.includes("nuclear") ? "nuclear" : it.type.includes("solar") ? "solar" : it.type.includes("hydro") ? "hydro" : it.type.includes("coal") ? "coal" : "gas", name: it.name, sub: it.capacityMw ? `${it.capacityMw} MW` : `${Math.round(d)} km`, x: it.x, y: it.y, d });
     }
     for (const it of infra || []) {
       const d = distKm(it.x, it.y);
-      if (d <= 42) near.push({ kind: it.kind.toUpperCase(), icon: it.kind === "seaport" ? "port" : it.kind, name: it.name, sub: `${Math.round(d)} km`, x: it.x, y: it.y, d });
+      if (d <= 42) near.push({ kind: it.kind.toUpperCase(), layer: "infra", icon: it.kind === "seaport" ? "port" : it.kind, name: it.name, sub: `${Math.round(d)} km`, x: it.x, y: it.y, d });
     }
     for (const it of wonders || []) {
       const d = distKm(it.x, it.y);
-      if (d <= 48) near.push({ kind: "Wonder", icon: "wonder", name: it.name, sub: `${Math.round(d)} km`, x: it.x, y: it.y, d });
+      if (d <= 48) near.push({ kind: "Wonder", layer: "wonders", icon: "wonder", name: it.name, sub: `${Math.round(d)} km`, x: it.x, y: it.y, d });
     }
     for (const it of military || []) {
       const d = distKm(it.x, it.y);
-      if (d <= 36) near.push({ kind: it.role, icon: "fort", name: it.name, sub: `${Math.round(d)} km`, x: it.x, y: it.y, d });
+      if (d <= 36) near.push({ kind: it.role, layer: "military", icon: "fort", name: it.name, sub: `${Math.round(d)} km`, x: it.x, y: it.y, d });
     }
     near.sort((a, b) => a.d - b.d);
     return near;
@@ -335,7 +337,7 @@ export function openCityPanel(c: City, nation: NationData, opts: CityPanelOption
         <div class="section-h">${t("localAssets")} (${assets.length})</div>
         <div class="upa-list" style="max-height:155px;margin-bottom:10px;">
           ${assets.length ? assets.map((a) => `
-            <button class="list-link" data-fly-x="${a.x}" data-fly-y="${a.y}" data-fly-label="${a.name}">
+            <button class="list-link" data-fly-x="${a.x}" data-fly-y="${a.y}" data-fly-label="${a.name}" data-fly-layer="${a.layer}">
               <span>${svgIcon(a.icon, { size: 13, color: "#ecd08e" })} <strong>${a.name}</strong></span>
               <span class="muted">${a.sub}</span>
             </button>`).join("") : `<div class="muted" style="font-size:12px;">${t("noNearbyAssets")}</div>`}
@@ -454,12 +456,14 @@ export function openCityPanel(c: City, nation: NationData, opts: CityPanelOption
       tb.addEventListener("click", () => {
         tab = (tb.dataset.tab as CityTab) || "overview";
         lastActiveTab = tab;
+        onTabChange?.(tab);
         render();
       });
     });
     el.querySelectorAll<HTMLElement>("[data-fly-x]").forEach((row) => {
       row.addEventListener("click", () => {
-        onFlyTo?.(Number(row.dataset.flyX), Number(row.dataset.flyY), row.dataset.flyLabel);
+        const layer = row.dataset.flyLayer as "resources" | "infra" | "military" | "wonders" | undefined;
+        onFlyTo?.(Number(row.dataset.flyX), Number(row.dataset.flyY), row.dataset.flyLabel, layer);
       });
     });
     const upaListCur = upazilas[c.name] || [];
@@ -501,14 +505,22 @@ export function openStatePanel(
   const dCities = cities.filter((c) => c.division === divObj.name).sort((a, b) => b.pop - a.pop);
   const popDisp = censusYear === 1991 ? (divObj.pop1991 || divObj.pop) : censusYear === 2001 ? (divObj.pop2001 || divObj.pop) : censusYear === 2011 ? (divObj.pop2011 || divObj.pop) : divObj.pop;
 
+  const natTotals: Record<string, number> = {};
+  for (const y of nation.yields) {
+    natTotals[y.key] = cities.reduce((acc, c) => acc + (c.yields[y.key] || 0), 0);
+  }
+
   const yieldRows = nation.yields.map((y) => {
     const val = divObj.yields[y.key] || 0;
-    const disp = y.key === "gold" ? fmtUsd(val) : val.toLocaleString();
+    const natSum = Math.max(1, natTotals[y.key] || 1);
+    const sharePct = Math.min(100, (val * 100) / natSum);
+    const disp = y.key === "gold" ? fmtUsd(val) : fmtCompactNum(val);
     return `
-      <div class="y-row">
+      <div class="y-row" style="grid-template-columns:96px 1fr 76px 38px;">
         <span>${y.emoji} ${locYieldLabel(y)}</span>
-        <div class="y-track"><div class="y-fill" style="width:100%;background:${y.color};opacity:0.75"></div></div>
+        <div class="y-track" title="${sharePct.toFixed(1)}% ${t("ofNational")}"><div class="y-fill" style="width:${Math.max(4, sharePct).toFixed(1)}%;background:${y.color};opacity:0.88"></div></div>
         <span class="y-num" style="color:${y.color}">${disp}</span>
+        <span class="muted" style="font-size:11px;text-align:right;font-variant-numeric:tabular-nums;">${Math.round(sharePct)}%</span>
       </div>`;
   }).join("");
 

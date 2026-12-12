@@ -2,15 +2,45 @@
 import { locDiv, locName, t } from "../i18n";
 import type { City, InfraItem, MilitaryItem, ResourcesFile, StateDiv, UpazilaMap, UpazilaRecord, WonderItem } from "../types";
 
+export type PointLayerKind = "resources" | "infra" | "military" | "wonders";
+
 export type SearchSelection =
   | { type: "division"; item: StateDiv }
   | { type: "city"; item: City }
   | { type: "upazila"; distName: string; upazila: UpazilaRecord; city?: City }
-  | { type: "point"; x: number; y: number; label: string; sub: string };
+  | { type: "point"; x: number; y: number; label: string; sub: string; kind: string; layer: PointLayerKind };
+
+// Common legacy English & phonetic spellings for Bangladesh districts/divisions
+const NAME_ALIASES: Record<string, string[]> = {
+  Chattogram: ["chittagong", "ctg", "chattagram"],
+  Cumilla: ["comilla"],
+  Bogura: ["bogra"],
+  Jashore: ["jessore"],
+  Barishal: ["barisal"],
+  Chapainawabganj: ["nawabganj", "chapai nawabganj"],
+  Brahmanbaria: ["brahamanbaria", "bbaria", "b baria"],
+  Moulvibazar: ["maulvibazar", "moulvibajar"],
+  Netrokona: ["netrakona"],
+  Jhalokati: ["jhalakathi", "jhalokathi"],
+  Khagrachhari: ["khagrachari"],
+  "Cox's Bazar": ["coxs bazar", "coxsbazar", "cxb"],
+  Sirajganj: ["serajganj"],
+  Munshiganj: ["bikrampur"],
+  Habiganj: ["hobiganj"],
+  Shariatpur: ["shariotpur"],
+  Joypurhat: ["jaipurhat"],
+  Panchagarh: ["panchagar"],
+  Narayanganj: ["nganj"],
+};
+
+function normSearch(s: string): string {
+  return s.toLowerCase().replace(/['’.\-]/g, " ").replace(/\s+/g, " ").trim();
+}
 
 interface SearchEntry {
   kind: string;
   label: string;
+  aliases?: string[];
   searchTxt: string;
   sub: string;
   data: SearchSelection;
@@ -27,7 +57,8 @@ export interface SearchOptions {
   onSelect: (res: SearchSelection) => void;
 }
 
-export function initSearch({ cities, states, upazilas, resources, infra, wonders, military, onSelect }: SearchOptions) {
+export function initSearch(opts: SearchOptions) {
+  const { onSelect } = opts;
   const input = document.getElementById("search-input") as HTMLInputElement;
   const listEl = document.getElementById("search-results")!;
   let matches: SearchEntry[] = [];
@@ -35,22 +66,28 @@ export function initSearch({ cities, states, upazilas, resources, infra, wonders
   let index: SearchEntry[] = [];
 
   function rebuildIndex(): void {
+    const { cities, states, upazilas, resources, infra, wonders, military } = opts;
     index = [];
     for (const s of states || []) {
+      const aliases = NAME_ALIASES[s.name] || [];
       index.push({
         kind: t("tagDivision"),
         label: locName(s),
-        searchTxt: `${s.name} ${s.nameBn || ""} ${s.capital}`.toLowerCase(),
+        aliases,
+        searchTxt: normSearch(`${s.name} ${s.nameBn || ""} ${s.capital} ${aliases.join(" ")}`),
         sub: `${s.districtsCount} ${t("districtsLabel")} · ${(s.pop / 1e6).toFixed(1)}M`,
         data: { type: "division", item: s },
       });
     }
     const cityByName = new Map((cities || []).map((c) => [c.name, c]));
     for (const c of cities || []) {
+      const distAliases = NAME_ALIASES[c.name] || [];
+      const divAliases = NAME_ALIASES[c.division] || [];
       index.push({
         kind: t("tagDistrict"),
         label: locName(c),
-        searchTxt: `${c.name} ${c.nameBn || ""} ${c.division} ${c.divisionBn || ""}`.toLowerCase(),
+        aliases: distAliases,
+        searchTxt: normSearch(`${c.name} ${c.nameBn || ""} ${c.division} ${c.divisionBn || ""} ${distAliases.join(" ")} ${divAliases.join(" ")}`),
         sub: `${locDiv(c)} · ${(c.pop / 1e6).toFixed(2)}M`,
         data: { type: "city", item: c },
       });
@@ -58,11 +95,12 @@ export function initSearch({ cities, states, upazilas, resources, infra, wonders
     for (const [dName, uList] of Object.entries(upazilas || {})) {
       const distObj = cityByName.get(dName);
       const dispDist = distObj ? locName(distObj) : dName;
+      const dAlias = (NAME_ALIASES[dName] || []).join(" ");
       for (const u of uList) {
         index.push({
           kind: t("tagUpazila"),
           label: locName(u),
-          searchTxt: `${u.name} ${u.nameBn || ""} ${dName} ${distObj?.nameBn || ""}`.toLowerCase(),
+          searchTxt: normSearch(`${u.name} ${u.nameBn || ""} ${dName} ${distObj?.nameBn || ""} ${dAlias}`),
           sub: `${dispDist} · ${u.pop.toLocaleString()}`,
           data: { type: "upazila", distName: dName, upazila: u, city: distObj },
         });
@@ -72,36 +110,36 @@ export function initSearch({ cities, states, upazilas, resources, infra, wonders
       index.push({
         kind: t("tagEnergy"),
         label: r.name,
-        searchTxt: `${r.name} ${r.detail || ""}`.toLowerCase(),
+        searchTxt: normSearch(`${r.name} ${r.detail || ""} ${r.district || ""}`),
         sub: r.detail,
-        data: { type: "point", x: r.x, y: r.y, label: r.name, sub: r.detail },
+        data: { type: "point", x: r.x, y: r.y, label: r.name, sub: r.detail, kind: t("tagEnergy"), layer: "resources" },
       });
     }
     for (const inf of infra || []) {
       index.push({
         kind: inf.kind.toUpperCase(),
         label: inf.name,
-        searchTxt: `${inf.name} ${inf.note || ""} ${inf.kind}`.toLowerCase(),
+        searchTxt: normSearch(`${inf.name} ${inf.note || ""} ${inf.kind}`),
         sub: inf.note,
-        data: { type: "point", x: inf.x, y: inf.y, label: inf.name, sub: inf.note },
+        data: { type: "point", x: inf.x, y: inf.y, label: inf.name, sub: inf.note, kind: inf.kind.toUpperCase(), layer: "infra" },
       });
     }
     for (const m of military || []) {
       index.push({
         kind: t("tagMilitary"),
         label: m.name,
-        searchTxt: `${m.name} ${m.role || ""} ${m.note || ""}`.toLowerCase(),
+        searchTxt: normSearch(`${m.name} ${m.role || ""} ${m.note || ""}`),
         sub: `${m.role} · ${m.note}`,
-        data: { type: "point", x: m.x, y: m.y, label: m.name, sub: m.note },
+        data: { type: "point", x: m.x, y: m.y, label: m.name, sub: `${m.role} · ${m.note}`, kind: m.role, layer: "military" },
       });
     }
     for (const wn of wonders || []) {
       index.push({
         kind: t("tagWonder"),
         label: wn.name,
-        searchTxt: `${wn.name} ${wn.note || ""}`.toLowerCase(),
+        searchTxt: normSearch(`${wn.name} ${wn.note || ""}`),
         sub: wn.note,
-        data: { type: "point", x: wn.x, y: wn.y, label: wn.name, sub: wn.note },
+        data: { type: "point", x: wn.x, y: wn.y, label: wn.name, sub: wn.note, kind: t("tagWonder"), layer: "wonders" },
       });
     }
   }
@@ -138,16 +176,22 @@ export function initSearch({ cities, states, upazilas, resources, infra, wonders
   }
 
   input.addEventListener("input", () => {
-    const q = input.value.trim().toLowerCase();
+    const q = normSearch(input.value);
     if (!q) { matches = []; render(); return; }
+    const exact: SearchEntry[] = [];
     const prefix: SearchEntry[] = [];
+    const wordPrefix: SearchEntry[] = [];
     const contains: SearchEntry[] = [];
+    const spaceQ = " " + q;
     for (const it of index) {
-      if (it.label.toLowerCase().startsWith(q) || it.searchTxt.startsWith(q)) prefix.push(it);
+      const lblNorm = normSearch(it.label);
+      if (lblNorm === q || it.aliases?.includes(q)) exact.push(it);
+      else if (lblNorm.startsWith(q) || it.aliases?.some((a) => a.startsWith(q)) || it.searchTxt.startsWith(q)) prefix.push(it);
+      else if (it.searchTxt.includes(spaceQ)) wordPrefix.push(it);
       else if (it.searchTxt.includes(q)) contains.push(it);
-      if (prefix.length >= 14) break;
+      if (exact.length + prefix.length >= 14) break;
     }
-    matches = prefix.concat(contains).slice(0, 14);
+    matches = exact.concat(prefix, wordPrefix, contains).slice(0, 14);
     activeIdx = matches.length ? 0 : -1;
     render();
   });

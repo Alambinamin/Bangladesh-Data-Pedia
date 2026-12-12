@@ -453,15 +453,6 @@ export function prepareWorld(
 
   const toCssArray = (cols: (RGB | null)[]) => cols.map((c) => (c ? css(c) : null));
   const upaBnByDist = new Map<string, Map<string, string>>();
-  if (extras.upazilas) {
-    for (const [dName, list] of Object.entries(extras.upazilas)) {
-      const m = new Map<string, string>();
-      for (const u of list || []) {
-        if (u.nameBn) m.set(u.name.toLowerCase(), u.nameBn);
-      }
-      upaBnByDist.set(dName, m);
-    }
-  }
 
   const w: PreparedWorld = {
     raw: world,
@@ -479,7 +470,7 @@ export function prepareWorld(
     upazilaBorderPaths,
     upazilaCenters,
     districtStats,
-    resources: extras.resources || null,
+    resources: null,
     shadeK,
     stateColor,
     stateRgb: stateColor.map(parseHex),
@@ -506,9 +497,29 @@ export function prepareWorld(
     totalCropWeight: Math.max(1, totalCropWeight),
     floodCache: new Map(),
   };
+  hydrateWorldExtras(w, extras);
   w.terrainColors = applyLens(w, null);
   w.terrainCss = toCssArray(w.terrainColors);
   return w;
+}
+
+export function hydrateWorldExtras(
+  w: PreparedWorld,
+  extras: { resources?: ResourcesFile | null; upazilas?: UpazilaMap | null },
+): void {
+  if (extras.resources !== undefined) {
+    w.resources = extras.resources || null;
+  }
+  if (extras.upazilas) {
+    w.upaBnByDist.clear();
+    for (const [dName, list] of Object.entries(extras.upazilas)) {
+      const m = new Map<string, string>();
+      for (const u of list || []) {
+        if (u.nameBn) m.set(u.name.toLowerCase(), u.nameBn);
+      }
+      w.upaBnByDist.set(dName, m);
+    }
+  }
 }
 
 export function getFloodOverlayData(w: PreparedWorld, levelM: number): FloodOverlayData | null {
